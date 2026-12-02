@@ -46,3 +46,6 @@ test("local references exist", () => {
 });
 
 export { read, stripComments };
+
+test("swarm canvas lets the page scroll", () =>
+  assert.match(read("style.css"), /\.swarm canvas\s*\{[^}]*touch-action:\s*pan-y/));
