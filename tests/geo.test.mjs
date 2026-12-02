@@ -1,0 +1,34 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { makeProjection, pointInGeometry } from "../tools/geo.mjs";
+
+const box = { lonMin: 0, lonMax: 10, latMin: 0, latMax: 10 };
+
+test("projection corners", () => {
+  const { project, height } = makeProjection(box, 100);
+  assert.deepEqual(project(0, 10), [0, 0]);
+  const [x, y] = project(10, 0);
+  assert.equal(x, 100);
+  assert.ok(Math.abs(y - height) < 1e-9);
+});
+
+const square = {
+  type: "Polygon",
+  coordinates: [
+    [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]],
+    [[1, 1], [3, 1], [3, 3], [1, 3], [1, 1]],
+  ],
+};
+
+test("inside ring, outside hole", () => assert.equal(pointInGeometry(0.5, 0.5, square), true));
+
+test("inside hole is outside", () => assert.equal(pointInGeometry(2, 2, square), false));
+
+test("multipolygon", () =>
+  assert.equal(
+    pointInGeometry(6, 6, {
+      type: "MultiPolygon",
+      coordinates: [square.coordinates, [[[5, 5], [7, 5], [7, 7], [5, 7], [5, 5]]]],
+    }),
+    true
+  ));
