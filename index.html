@@ -151,19 +151,24 @@
                 <div class="map-dots"></div>
                 <svg class="map-overlay" viewBox="0 0 600 658.5" aria-hidden="true">
                   <rect class="map-inset-box" x="201.4" y="43.9" width="60" height="52.7" />
-                  <path class="map-leader" d="M261.4 43.9 336 13.2M261.4 96.6 336 317.7" />
+                  <path class="map-leader" d="M261.4 43.9 288 13.2M261.4 96.6 288 373" />
                   <path class="map-route" pathLength="1" d="M196.8 544.8Q330 320 218.6 85.2" />
-                  <g class="map-stop" data-stop="lima"><circle cx="196.8" cy="544.8" r="5" /><text x="184" y="549" text-anchor="end">Lima</text></g>
+                  <!-- Direction arrows sit at each leg's midpoint: positions from legArrow() in tools/geo.mjs. -->
+                  <path class="map-arrow" d="M-7 -7 1 0-7 7" transform="translate(268.8 317.5) rotate(-87.3)" />
+                  <g class="map-stop" data-stop="lima"><circle cx="196.8" cy="544.8" r="6.5" /><svg class="map-flag" x="210" y="536.8" width="24" height="16" viewBox="0 0 3 2"><rect width="1" height="2" fill="#D91023" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#D91023" /><rect class="flag-edge" width="3" height="2" /></svg><text x="241" y="551">Lima</text></g>
                 </svg>
               </div>
               <div class="journey-map is-inset">
                 <div class="map-dots"></div>
                 <svg class="map-overlay" viewBox="0 0 360 415.2" aria-hidden="true">
                   <path class="map-route" pathLength="1" d="M102.9 325.3Q169.5 231.6 274.1 184.1Q220.2 261.2 130.6 290Q150.6 180.1 216.5 90" />
-                  <g class="map-stop" data-stop="nj"><circle cx="102.9" cy="325.3" r="7" /><text x="114" y="350">New Jersey</text></g>
-                  <g class="map-stop" data-stop="columbia"><circle cx="130.6" cy="290" r="7" /><text x="144" y="282">Columbia</text></g>
-                  <g class="map-stop" data-stop="bc"><circle cx="274.1" cy="184.1" r="7" /><text x="262" y="214" text-anchor="end">Boston College</text></g>
-                  <g class="map-stop" data-stop="dartmouth"><circle cx="216.5" cy="90" r="7" /><text x="230" y="84">Dartmouth</text></g>
+                  <path class="map-arrow" d="M-9 -9 1 0-9 9" transform="translate(179 243.2) rotate(-39.5)" />
+                  <path class="map-arrow" d="M-9 -9 1 0-9 9" transform="translate(211.3 249.1) rotate(143.6)" />
+                  <path class="map-arrow" d="M-9 -9 1 0-9 9" transform="translate(162.1 185.1) rotate(-66.8)" />
+                  <g class="map-stop" data-stop="nj"><circle cx="102.9" cy="325.3" r="9" /><svg class="map-flag" x="114" y="337" width="29" height="20" viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff" /><path d="M0 0h20v2H0zM0 4h20v2H0zM0 8h20v2H0zM0 12h20v2H0z" fill="#B22234" /><rect width="9" height="8" fill="#0A3161" /><rect class="flag-edge" width="20" height="14" /></svg><text x="151" y="355">New Jersey</text></g>
+                  <g class="map-stop" data-stop="columbia"><circle cx="130.6" cy="290" r="9" /><text x="146" y="281">Columbia</text></g>
+                  <g class="map-stop" data-stop="bc"><circle cx="274.1" cy="184.1" r="9" /><text x="352" y="163" text-anchor="end">Boston College</text></g>
+                  <g class="map-stop" data-stop="dartmouth"><circle cx="216.5" cy="90" r="9" /><text x="232" y="82">Dartmouth</text></g>
                 </svg>
               </div>
             </div>

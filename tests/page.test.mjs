@@ -127,3 +127,19 @@ test("each paper has a figure button that opens full size", () => {
 });
 
 test("viewer alt text names the kind of image", () => assert.match(read("script.js"), /e\.detail\.kind/));
+
+const mapSvg = (cls) => live.match(new RegExp(`<div class="journey-map ${cls}">([\\s\\S]*?)<\\/svg>\\s*<\\/div>`))[1];
+test("one direction arrow per route leg", () => {
+  const arrow = /<path class="map-arrow"[^>]*transform="translate\([\d.-]+ [\d.-]+\) rotate\([\d.-]+\)"/g;
+  assert.equal((mapSvg("is-main").match(arrow) || []).length, 1);
+  assert.equal((mapSvg("is-inset").match(arrow) || []).length, 3);
+});
+
+test("country flags on the Lima and New Jersey dots", () => {
+  for (const stop of ["lima", "nj"]) {
+    const g = live.match(new RegExp(`<g class="map-stop" data-stop="${stop}">([\\s\\S]*?)<\\/g>\\s*(?:<g|<\\/svg>)`))[1];
+    assert.match(g, /class="map-flag"/, stop);
+  }
+});
+
+test("map is about 0.75x as wide", () => assert.match(rule(".journey-grid"), /grid-template-columns:\s*minmax\(0,\s*0\.65fr\)\s+minmax\(0,\s*1fr\)/));

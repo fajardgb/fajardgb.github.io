@@ -599,7 +599,7 @@ a {
 }
 .journey-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
   gap: clamp(28px, 5vw, 64px);
   align-items: center;
 }
@@ -614,9 +614,9 @@ a {
   inset: 0;
 }
 .journey-map.is-inset {
-  left: 56%;
+  left: 48%;
   top: 2%;
-  width: 44%;
+  width: 52%;
   aspect-ratio: 360 / 415.2;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -657,7 +657,7 @@ a {
 .map-route {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 2.2;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
@@ -668,25 +668,46 @@ a {
 html:not(.js) .map-route {
   stroke-dashoffset: 0;
 }
+/* Chevrons mid-leg show which way the route runs; they appear once the line has drawn. */
+.map-arrow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out) 1.1s;
+}
+.journey.is-drawn .map-arrow,
+html:not(.js) .map-arrow {
+  opacity: 1;
+}
+.map-flag .flag-edge {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.3;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
 .map-stop circle {
   fill: var(--accent);
   stroke: var(--bg);
-  stroke-width: 2;
+  stroke-width: 2.5;
   transform-box: fill-box;
   transform-origin: center;
   transition: transform 250ms var(--ease-out);
 }
 .map-stop text {
-  font: 500 18px var(--sans);
+  font: 500 21px var(--sans);
   fill: var(--ink);
   paint-order: stroke;
   stroke: var(--bg);
-  stroke-width: 4px;
+  stroke-width: 5px;
   stroke-linejoin: round;
   transition: font-weight 200ms;
 }
 .is-main .map-stop text {
-  font-size: 14px;
+  font-size: 19px;
 }
 .map-stop.is-active circle {
   transform: scale(1.6);
@@ -744,6 +765,9 @@ html:not(.js) .map-route {
   .journey-grid {
     grid-template-columns: 1fr;
   }
+  .journey-maps {
+    width: min(100%, 460px);
+  }
 }
 @media (max-width: 600px) {
   .map-stop text {
@@ -753,6 +777,10 @@ html:not(.js) .map-route {
 @media (prefers-reduced-motion: reduce) {
   .map-route {
     stroke-dashoffset: 0;
+  }
+  .map-arrow {
+    opacity: 1;
+    transition: none;
   }
 }
 

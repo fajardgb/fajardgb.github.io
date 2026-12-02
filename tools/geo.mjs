@@ -40,3 +40,15 @@ export function pointInGeometry(lon, lat, geometry) {
   if (geometry.type === "MultiPolygon") return geometry.coordinates.some((poly) => inPolygon(lon, lat, poly));
   return false;
 }
+
+/**
+ * Point and heading at `t` along the quadratic Bezier p0 -> (control c) -> p1, for placing a
+ * direction arrow on a route leg. Angle is in degrees, SVG convention (0 = +x, 90 = +y/down).
+ */
+export function legArrow(p0, c, p1, t = 0.5) {
+  const u = 1 - t;
+  const at = (i) => u * u * p0[i] + 2 * u * t * c[i] + t * t * p1[i];
+  const slope = (i) => 2 * u * (c[i] - p0[i]) + 2 * t * (p1[i] - c[i]);
+  const round = (v) => Math.round(v * 10) / 10 + 0; // + 0 turns -0 into 0
+  return { x: round(at(0)), y: round(at(1)), angle: round((Math.atan2(slope(1), slope(0)) * 180) / Math.PI) };
+}

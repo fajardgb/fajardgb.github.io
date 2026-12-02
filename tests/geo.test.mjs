@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { makeProjection, pointInGeometry } from "../tools/geo.mjs";
+import { makeProjection, pointInGeometry, legArrow } from "../tools/geo.mjs";
 
 const box = { lonMin: 0, lonMax: 10, latMin: 0, latMax: 10 };
 
@@ -32,3 +32,11 @@ test("multipolygon", () =>
     }),
     true
   ));
+
+test("legArrow on a straight horizontal leg", () =>
+  assert.deepEqual(legArrow([0, 0], [50, 0], [100, 0]), { x: 50, y: 0, angle: 0 }));
+
+test("legArrow heading straight down is 90 degrees", () => assert.equal(legArrow([0, 0], [0, 50], [0, 100]).angle, 90));
+
+test("legArrow at the top of an arch points along it", () =>
+  assert.deepEqual(legArrow([0, 0], [50, 100], [100, 0]), { x: 50, y: 50, angle: 0 }));
