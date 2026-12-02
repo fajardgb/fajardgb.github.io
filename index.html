@@ -253,11 +253,15 @@
           </div>
           end of Ongoing projects -->
 
-          <!-- ---------- Publications: copy an <li class="pub"> to add one (newest first) ---------- -->
+          <!-- ---------- Publications: copy an <li class="pub"> to add one (newest first).
+               The figure button is optional: put a ~480px-wide thumbnail and a large copy in imgs/web/, or delete the button. ---------- -->
           <h3 class="sub">Publications</h3>
           <ol class="pubs">
             <li class="pub">
               <span class="pub-year mono">2025</span>
+              <button class="pub-fig" type="button" data-full="imgs/web/fig-fajardo2025-full.jpg" aria-label="Open figure">
+                <img src="imgs/web/fig-fajardo2025.jpg" width="480" height="360" loading="lazy" alt="" />
+              </button>
               <div class="pub-main">
                 <a class="pub-title" href="imgs/FajardoJNeuro2025.pdf" target="_blank" rel="noopener">Distinct brain regions combine auditory representations with different visual streams</a>
                 <p class="pub-authors"><strong>Fajardo, G.</strong>, Fang, M., &amp; Anzellotti, S.</p>
@@ -269,6 +273,9 @@
             </li>
             <li class="pub">
               <span class="pub-year mono">2024</span>
+              <button class="pub-fig" type="button" data-full="imgs/web/fig-prince2024-full.jpg" aria-label="Open figure">
+                <img src="imgs/web/fig-prince2024.jpg" width="480" height="246" loading="lazy" alt="" />
+              </button>
               <div class="pub-main">
                 <a class="pub-title" href="imgs/paperICLR2024.pdf" target="_blank" rel="noopener">Manipulating dropout reveals an optimal balance of efficiency and robustness in biological and machine visual systems</a>
                 <p class="pub-authors">Prince, J. S., <strong>Fajardo, G.</strong>, Alvarez, G. A., &amp; Konkle, T.</p>
@@ -426,8 +433,8 @@
     </footer>
 
     <!-- Poster viewer -->
-    <dialog class="lightbox" id="lightbox" aria-label="Poster">
-      <button class="icon-btn lightbox-close" type="button" aria-label="Close poster">
+    <dialog class="lightbox" id="lightbox" aria-label="Full-size image">
+      <button class="icon-btn lightbox-close" type="button" aria-label="Close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
       <img src="imgs/web/posterSANS2024.jpg" loading="lazy" alt="" />

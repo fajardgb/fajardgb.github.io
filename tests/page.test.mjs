@@ -114,3 +114,16 @@ test("contact rows lead with an icon", () => {
 });
 
 test("swarm band is half its old height", () => assert.match(rule(".swarm"), /height:\s*clamp\(120px,\s*20vw,\s*250px\)/));
+
+test("each paper has a figure button that opens full size", () => {
+  const pubs = [...live.matchAll(/<li class="pub">([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  assert.ok(pubs.length >= 2);
+  for (const p of pubs) {
+    const btn = p.match(/<button class="pub-fig"[^>]*data-full="imgs\/web\/fig-[\w-]+-full\.jpg"[^>]*>([\s\S]*?)<\/button>/);
+    assert.ok(btn, "missing figure button");
+    assert.match(btn[1], /<img [^>]*loading="lazy"/);
+    assert.match(btn[1], /<img [^>]*width="\d+" height="\d+"/);
+  }
+});
+
+test("viewer alt text names the kind of image", () => assert.match(read("script.js"), /e\.detail\.kind/));

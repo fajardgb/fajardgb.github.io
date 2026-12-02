@@ -67,12 +67,21 @@
     const box = document.getElementById("lightbox");
     const boxImg = box.querySelector("img");
     let opener = null;
-    // The carousel (js/carousel.js) asks for a poster with a "poster:open" event.
+    // The carousel (js/carousel.js) and the publication figures ask for an image with a "poster:open" event.
     document.addEventListener("poster:open", (e) => {
       opener = e.target;
       boxImg.src = e.detail.src;
-      boxImg.alt = `Poster: ${e.detail.label}`;
+      boxImg.alt = `${e.detail.kind ?? "Poster"}: ${e.detail.label}`;
       box.showModal();
+    });
+    document.querySelectorAll(".pub-fig").forEach((btn) => {
+      const title = btn.closest(".pub")?.querySelector(".pub-title")?.textContent.trim() ?? "";
+      btn.setAttribute("aria-label", `Open figure: ${title}`);
+      btn.addEventListener("click", () =>
+        btn.dispatchEvent(
+          new CustomEvent("poster:open", { bubbles: true, detail: { src: btn.dataset.full, label: title, kind: "Figure" } })
+        )
+      );
     });
     box.querySelector(".lightbox-close").addEventListener("click", () => box.close());
     box.addEventListener("click", (e) => {
