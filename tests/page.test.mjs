@@ -142,4 +142,5 @@ test("country flags on the Lima and New Jersey dots", () => {
   }
 });
 
-test("map is about 0.75x as wide", () => assert.match(rule(".journey-grid"), /grid-template-columns:\s*minmax\(0,\s*0\.65fr\)\s+minmax\(0,\s*1fr\)/));
+// 0.65fr makes the map ~0.75x as wide; the 400px floor keeps its labels >= ~12px on mid-size screens.
+test("map is about 0.75x as wide, with a floor", () => assert.match(rule(".journey-grid"), /grid-template-columns:\s*minmax\(400px,\s*0\.65fr\)\s+minmax\(0,\s*1fr\)/));

@@ -113,9 +113,12 @@ export function mountCarousel(root, opts = {}) {
     if (document.activeElement?.closest(".slide")) slides[active].querySelector(".poster")?.focus();
   });
 
-  // Stay put while the full-size viewer is open (script.js sends poster:close when it shuts).
-  root.addEventListener("poster:open", () => ((paused.dialog = true), schedule()));
-  root.addEventListener("poster:close", () => ((paused.dialog = false), schedule()));
+  // Stay put while the full-size viewer is open, whoever opened it (a poster here or a
+  // publication figure); script.js sends poster:close when it shuts.
+  const onViewerOpen = () => ((paused.dialog = true), schedule());
+  const onViewerClose = () => ((paused.dialog = false), schedule());
+  document.addEventListener("poster:open", onViewerOpen);
+  document.addEventListener("poster:close", onViewerClose);
 
   // Swipe (horizontal only; vertical movement stays with the page).
   let start = null;
@@ -161,6 +164,8 @@ export function mountCarousel(root, opts = {}) {
       clearTimeout(timer);
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("poster:open", onViewerOpen);
+      document.removeEventListener("poster:close", onViewerClose);
       root.classList.remove("is-live");
     },
   };
