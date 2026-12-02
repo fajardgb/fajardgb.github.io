@@ -499,7 +499,7 @@ a {
 }
 .swarm {
   position: relative;
-  height: clamp(240px, 40vw, 500px);
+  height: clamp(120px, 20vw, 250px);
 }
 .swarm canvas {
   position: absolute;

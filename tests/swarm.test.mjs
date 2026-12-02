@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fitRect, samplePoints, createParticles, stepParticles, burst, sizeChanged, DEFAULTS } from "../js/swarm.js";
+import { fitRect, samplePoints, createParticles, stepParticles, burst, sizeChanged, tuneFor, DEFAULTS } from "../js/swarm.js";
 
 test("fitRect keeps aspect", () =>
   assert.deepEqual(fitRect(200, 100, 400, 400), { x: 0, y: 100, w: 400, h: 200 }));
@@ -53,4 +53,23 @@ test("released particles settle home before the loop reports rest", () => {
 test("sizeChanged ignores same-size observer callbacks", () => {
   assert.equal(sizeChanged({ w: 800, h: 400 }, { w: 800.2, h: 399.8 }), false);
   assert.equal(sizeChanged({ w: 800, h: 400 }, { w: 640, h: 400 }), true);
+});
+
+test("dots stay displaced longer, then still come to rest", () => {
+  const p = createParticles([[100, 100]]);
+  p[0] = 140;
+  const off = { x: 0, y: 0, active: false };
+  for (let i = 0; i < 12; i++) stepParticles(p, off, DEFAULTS);
+  assert.ok(p[0] - 100 > 20, `only ${(p[0] - 100).toFixed(1)}px out after 12 frames`);
+  let frames = 12;
+  while (stepParticles(p, off, DEFAULTS) && frames < 1000) frames++;
+  assert.ok(frames < 240, `still moving after ${frames} frames`);
+});
+
+test("tuneFor scales the swarm to the drawn logo", () => {
+  const small = tuneFor(218);
+  assert.equal(small.gap, 2);
+  assert.ok(small.radius >= 40 && small.radius <= 70, `radius ${small.radius}`);
+  assert.ok(small.burstRadius < 220);
+  assert.equal(tuneFor(470).radius, 90);
 });

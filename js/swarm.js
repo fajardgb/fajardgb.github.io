@@ -1,7 +1,19 @@
 // Pixel swarm: the logo drawn as particles that scatter from the pointer and spring back.
 
-export const DEFAULTS = { spring: 0.06, damping: 0.82, radius: 90, force: 6 };
+// A soft spring with moderate damping: dots drift home over about a second instead of snapping back.
+export const DEFAULTS = { spring: 0.012, damping: 0.85, radius: 90, force: 6 };
 const BURST = { radius: 220, impulse: 18 };
+
+/** Sampling gap, dot size and interaction radii for a logo drawn `logoH` px tall. */
+export function tuneFor(logoH) {
+  const gap = logoH < 300 ? 2 : 3;
+  return {
+    gap,
+    dot: gap === 2 ? 1.6 : 2,
+    radius: Math.min(90, Math.max(40, logoH * 0.25)),
+    burstRadius: Math.min(BURST.radius, logoH * 0.9),
+  };
+}
 const STRIDE = 6; // x, y, vx, vy, hx, hy
 
 /** Largest aspect-preserving rect for a srcW×srcH image, centred in a padded boxW×boxH box. */
@@ -102,6 +114,8 @@ export function mountSwarm(root) {
   let visible = false;
   let firstLayout = true;
   let colors = { ink: "#000", accent: "#00f" };
+  let tune = tuneFor(0);
+  let params = DEFAULTS;
 
   function readColors() {
     const cs = getComputedStyle(document.documentElement);
@@ -109,7 +123,7 @@ export function mountSwarm(root) {
   }
 
   function draw() {
-    const s = w < 600 ? 1.6 : 2;
+    const s = tune.dot;
     ctx.clearRect(0, 0, w, h);
     for (const [color, accent] of [[colors.ink, false], [colors.accent, true]]) {
       ctx.fillStyle = color;
@@ -121,7 +135,7 @@ export function mountSwarm(root) {
 
   function frame() {
     raf = 0;
-    const moving = stepParticles(p, pointer, DEFAULTS);
+    const moving = stepParticles(p, pointer, params);
     draw();
     if (moving) kick();
   }
@@ -148,7 +162,9 @@ export function mountSwarm(root) {
     const fit = fitRect(img.naturalWidth, img.naturalHeight, off.width, off.height, 16);
     octx.drawImage(img, fit.x, fit.y, fit.w, fit.h);
     const data = octx.getImageData(0, 0, off.width, off.height).data;
-    const pts = samplePoints(data, off.width, off.height, w < 600 ? 2 : 3);
+    tune = tuneFor(fit.h);
+    params = { ...DEFAULTS, radius: tune.radius };
+    const pts = samplePoints(data, off.width, off.height, tune.gap);
     const scatter = firstLayout && !reduced ? { w, h, rand: Math.random } : undefined;
     p = createParticles(pts, scatter);
     firstLayout = false;
@@ -176,7 +192,7 @@ export function mountSwarm(root) {
     canvas.addEventListener("pointercancel", release);
     canvas.addEventListener("pointerdown", (e) => {
       const [x, y] = toLocal(e);
-      burst(p, x, y, BURST.radius, BURST.impulse);
+      burst(p, x, y, tune.burstRadius, BURST.impulse);
       kick();
     });
   }

@@ -112,3 +112,5 @@ test("contact rows lead with an icon", () => {
   assert.equal(anchors.length, 6);
   for (const a of anchors) assert.match(a, /^<svg class="ci"[^>]*aria-hidden="true"/);
 });
+
+test("swarm band is half its old height", () => assert.match(rule(".swarm"), /height:\s*clamp\(120px,\s*20vw,\s*250px\)/));
