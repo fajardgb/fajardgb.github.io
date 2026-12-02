@@ -724,7 +724,7 @@ html:not(.js) .map-arrow {
 }
 .journey-stops li {
   display: grid;
-  grid-template-columns: 32px 72px minmax(0, 1fr);
+  grid-template-columns: 32px 84px minmax(0, 1fr);
   grid-template-rows: auto auto;
   column-gap: 14px;
   align-items: baseline;
@@ -752,14 +752,6 @@ html:not(.js) .map-arrow {
   object-fit: contain;
   border-radius: 7px;
   background: #fff;
-  box-shadow: 0 0 0 1px var(--line);
-}
-.flag {
-  display: block;
-  width: 26px;
-  margin-inline: auto;
-  height: auto;
-  border-radius: 2px;
   box-shadow: 0 0 0 1px var(--line);
 }
 .stop-when {

@@ -27,7 +27,7 @@ test("ongoing projects commented out, not deleted", () => {
 test("contact order", () => {
   const block = live.match(/<ul class="contact-list">([\s\S]*?)<\/ul>/)[1];
   const labels = [...block.matchAll(/<a [^>]*>(?:<svg class="ci"[\s\S]*?<\/svg>)?<span>([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.deepEqual(labels, ["Email", "GitHub", "Google Scholar", "Bluesky", "X / Twitter", "LinkedIn"]);
+  assert.deepEqual(labels, ["Email", "GitHub", "Google Scholar", "Bluesky", "Twitter", "LinkedIn"]);
 });
 
 test("contact heading and phrase", () => {
@@ -180,8 +180,14 @@ test("New Jersey -> Boston College leg stays clear of the Columbia dot", () => {
 test("path stops use school logos, not emoji", () => {
   const list = live.match(/<ol class="journey-stops">([\s\S]*?)<\/ol>/)[1];
   assert.doesNotMatch(list, /🌲|🗽|🎓/u);
-  for (const [stop, file] of [["dartmouth", "logo-dartmouth.png"], ["columbia", "stop-columbia.png"], ["bc", "stop-bc.png"], ["nj", "stop-nj.png"]]) {
+  for (const [stop, file] of [["dartmouth", "logo-dartmouth.png"], ["columbia", "stop-columbia.png"], ["bc", "stop-bc.png"], ["nj", "stop-nj.png"], ["lima", "stop-peru.png"]]) {
     const li = list.match(new RegExp(`<li data-stop="${stop}"[\\s\\S]*?<\\/li>`))[0];
     assert.match(li, new RegExp(`<img class="stop-logo[^"]*" src="imgs/web/${file}"[^>]*alt=""`), stop);
   }
+});
+
+test("path stops show year ranges, newest first", () => {
+  const list = live.match(/<ol class="journey-stops">([\s\S]*?)<\/ol>/)[1];
+  const when = [...list.matchAll(/<span class="stop-when mono">([^<]+)<\/span>/g)].map((m) => m[1]);
+  assert.deepEqual(when, ["2025–Now", "2023–2025", "2019–2023", "2006–2019", "2001–2006"]);
 });
