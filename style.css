@@ -493,13 +493,13 @@ a {
 
 /* ---------------------------------------------------------------- swarm */
 
-.swarm-band {
-  padding: clamp(12px, 2vw, 24px) 0;
-  border-top: 1px solid var(--line);
+/* The swarm sits under the About heading; its box keeps the logo's shape. */
+.about-side .swarm {
+  margin-top: clamp(16px, 2.5vw, 32px);
 }
 .swarm {
   position: relative;
-  height: clamp(120px, 20vw, 250px);
+  aspect-ratio: 1190 / 690;
 }
 .swarm canvas {
   position: absolute;
@@ -544,10 +544,6 @@ a {
 .section {
   padding: clamp(64px, 9vw, 112px) 0;
   border-top: 1px solid var(--line);
-}
-/* The swarm band is light, so the section after it starts closer. */
-.swarm-band + .section {
-  padding-top: clamp(44px, 5vw, 64px);
 }
 .section h2 {
   font-size: clamp(30px, 3.6vw, 44px);
@@ -1333,6 +1329,10 @@ html:not(.js) .map-arrow {
   }
   .split {
     grid-template-columns: 1fr;
+  }
+  .about-side .swarm,
+  .about-side .swarm-hint {
+    max-width: 340px;
   }
 }
 

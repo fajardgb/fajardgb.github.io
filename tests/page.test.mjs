@@ -113,7 +113,13 @@ test("contact rows lead with an icon", () => {
   for (const a of anchors) assert.match(a, /^<svg class="ci"[^>]*aria-hidden="true"/);
 });
 
-test("swarm band is half its old height", () => assert.match(rule(".swarm"), /height:\s*clamp\(120px,\s*20vw,\s*250px\)/));
+test("swarm lives in About, under its heading, not in a band of its own", () => {
+  assert.doesNotMatch(live, /class="swarm-band"/);
+  const about = live.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)[0];
+  const side = about.match(/<div class="about-side">([\s\S]*?)<div class="prose">/);
+  assert.ok(side, "About has a side column before the bio");
+  assert.match(side[1], /<h2>About<\/h2>[\s\S]*data-swarm[\s\S]*class="swarm-hint/);
+});
 
 test("each paper has a figure button that opens full size", () => {
   const pubs = [...live.matchAll(/<li class="pub">([\s\S]*?)<\/li>/g)].map((m) => m[1]);
