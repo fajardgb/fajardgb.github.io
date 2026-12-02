@@ -411,11 +411,16 @@ a {
   gap: 10px;
   margin-top: 32px;
 }
+/* Info row and logos share one width: the logos span from "University" to the end of the advisor's name. */
+.hero-affil {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 40px;
+}
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
-  margin-top: 40px;
+  gap: 12px 36px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
   font-size: 15px;
@@ -432,22 +437,22 @@ a {
 }
 .hero-logos {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 20px;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
 }
 .logo-chip {
   display: inline-flex;
   align-items: center;
-  height: 54px;
-  padding: 6px 10px;
-  border-radius: 10px;
+  height: 96px;
+  padding: 8px;
+  border-radius: 14px;
   border: 1px solid var(--line);
   background: #fff;
   transition: border-color 200ms var(--ease-out), transform 160ms var(--ease-out);
 }
 .logo-chip img {
-  height: 40px;
+  height: 80px;
   width: auto;
 }
 .logo-chip:hover {
@@ -1314,8 +1319,11 @@ html:not(.js) .map-route {
   .hero-actions {
     margin-top: 24px;
   }
-  .hero-meta {
+  .hero-affil {
     margin-top: 28px;
+  }
+  .hero-meta {
+    gap: 12px 24px;
   }
   .hero-actions .btn {
     flex: 1 1 auto;

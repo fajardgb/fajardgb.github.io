@@ -80,3 +80,28 @@ test("headshot offers smaller sizes for small screens", () =>
 
 test("below-the-fold swarm logo loads lazily", () =>
   assert.match(live, /<img class="swarm-fallback"[^>]*loading="lazy"/));
+
+// ---- Round 3 ----
+const text = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const css = read("style.css");
+const rule = (sel) => (css.match(new RegExp(`(?:^|\\n)${sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\{([^}]*)\\}`)) || [])[1] ?? "";
+
+test("hero buttons: View CV, Scholar, GitHub, Get in touch", () => {
+  const block = live.match(/<div class="hero-actions"[^>]*>([\s\S]*?)<\/div>/)[1];
+  const links = [...block.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)];
+  assert.deepEqual(links.map((m) => text(m[1])), ["View CV", "Google Scholar", "GitHub", "Get in touch"]);
+  assert.doesNotMatch(links[0][1], /<svg/);
+});
+
+test("hero info row: University, Lab, Advisor", () => {
+  const block = live.match(/<dl class="hero-meta"[^>]*>([\s\S]*?)<\/dl>/)[1];
+  assert.deepEqual([...block.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]), ["University", "Lab", "Advisor"]);
+  const dds = [...block.matchAll(/<dd>([\s\S]*?)<\/dd>/g)].map((m) => text(m[1]));
+  assert.match(dds[0], /Dartmouth/);
+  assert.equal(dds[1], "SCRAP Lab");
+});
+
+test("logos share the info row width", () => {
+  assert.match(rule(".hero-affil"), /width:\s*(fit|max)-content/);
+  assert.match(rule(".hero-logos"), /justify-content:\s*space-between/);
+});
