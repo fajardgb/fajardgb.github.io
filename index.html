@@ -1,451 +1,365 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gabriel Fajardo</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="imgs/ai.png" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gabriel Fajardo · Computational Social Neuroscience</title>
+    <meta
+      name="description"
+      content="Gabriel Fajardo is a PhD student at Dartmouth using deep learning and fMRI to model how the brain forms impressions of other people."
+    />
+    <meta property="og:title" content="Gabriel Fajardo" />
+    <meta
+      property="og:description"
+      content="PhD student at Dartmouth studying computational social neuroscience."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fajardgb.github.io/" />
+    <meta property="og:image" content="https://fajardgb.github.io/imgs/web/headshot.jpg" />
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      // Apply a saved theme before first paint so there is no flash.
+      document.documentElement.classList.add("js");
+      // Safety net: never leave the hero hidden if script.js fails to load.
+      setTimeout(() => document.documentElement.classList.add("is-ready"), 1500);
+      try {
+        const t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <!-- **************************** HEADER **************************** -->
-    <header class="main-header">
-      <nav class="nav main-nav">
-        <div class="logo">
-          <a href="#home">Gabriel Fajardo</a>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- ============================ HEADER ============================ -->
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="wordmark" href="#top" aria-label="Gabriel Fajardo, back to top">Gabriel Fajardo</a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#projects">Projects</a>
+          <a href="#resources">Resources</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch color theme">
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+          </button>
+          <a class="btn btn-solid btn-sm" href="imgs/GF_CV_reformat.pdf" target="_blank" rel="noopener">CV</a>
+          <button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+          </button>
         </div>
-        <ul>
-          <!-- <li><a href="aboutme.html">About Me</a></li> -->
-          <li><a href="#aboutme">About Me</a></li>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#resources">Resources</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href="imgs/GF_CV_reformat.pdf" target="_blank">CV</a></li>
-        </ul>
-      </nav>
+      </div>
     </header>
-    <!-- **************************** MAIN **************************** -->
-    <main id="home">
-      <div>
-        <img
-          class="brain-img"
-          src="imgs/gabe logo_transparent_bg.png"
-          alt="Brains"
-        />
-      </div>
+
+    <main id="main">
+      <!-- ============================ HERO ============================ -->
+      <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 data-enter>Hi, I'm Gabriel.</h1>
+            <p class="hero-lede" data-enter>
+              I'm a PhD student at Dartmouth using deep learning and fMRI to model how the brain
+              forms impressions of other people.
+            </p>
+            <div class="hero-actions" data-enter>
+              <a class="btn btn-solid" href="imgs/GF_CV_reformat.pdf" target="_blank" rel="noopener">
+                Download CV
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14" /></svg>
+              </a>
+              <a class="btn btn-line" href="https://scholar.google.com/citations?user=LQVstzwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+              <a class="btn btn-line" href="#contact">Get in touch</a>
+            </div>
+            <dl class="hero-meta" data-enter>
+              <div><dt>Lab</dt><dd><a href="http://scraplab.org/" target="_blank" rel="noopener">SCRAP Lab</a>, Dartmouth</dd></div>
+              <div><dt>Advisor</dt><dd><a href="http://markallenthornton.com/" target="_blank" rel="noopener">Mark Thornton</a></dd></div>
+              <div><dt>Based in</dt><dd>Hanover, NH</dd></div>
+            </dl>
+          </div>
+          <figure class="hero-photo" data-enter>
+            <img src="imgs/web/headshot.jpg" width="899" height="900" alt="Gabriel Fajardo smiling in front of Niagara Falls" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================ ABOUT ============================ -->
+      <section class="section" id="about">
+        <div class="wrap split">
+          <h2>About</h2>
+          <div class="prose">
+            <p>
+              I'm a PhD student at Dartmouth working with
+              <a href="http://markallenthornton.com/" target="_blank" rel="noopener">Mark Thornton</a>
+              and the
+              <a href="http://scraplab.org/" target="_blank" rel="noopener">Social Computation Representation And Prediction Lab</a>.
+              My research sits at the intersection of social psychology and cognitive neuroscience,
+              with an emphasis on computational approaches, or
+              <strong>computational social neuroscience</strong>. I'm excited to use deep learning to
+              model the social brain's computational mechanisms and investigate the dynamics of
+              impression formation.
+            </p>
+            <p>
+              I was born in Lima, Peru, and moved to central New Jersey when I was six. I graduated
+              from Boston College in 2023, where I worked in the
+              <a href="https://sccnlab.bc.edu/" target="_blank" rel="noopener">Social and Cognitive Computational Neuroscience Lab</a>
+              with Stefano Anzellotti, using neural-network-based multivariate dependence analyses
+              (MVPN) to identify brain regions responsible for audio-visual integration.
+            </p>
+            <p>
+              I then spent two years as lab manager of the
+              <a href="https://www.freemanlab.org/" target="_blank" rel="noopener">Social Cognitive and Neural Sciences Lab</a>
+              at Columbia (PI: <a href="https://www.jonbfreeman.com/" target="_blank" rel="noopener">Jon Freeman</a>),
+              investigating facial stereotyping, the neural basis of social categorization, and
+              high-dimensional social cognition.
+            </p>
+            <p>Outside of research, I enjoy films, food, and footy.</p>
+
+            <!-- Timeline: copy an <li> to add a step. -->
+            <ol class="timeline" aria-label="Path so far">
+              <li><span class="mono">Now</span><span>PhD student, Dartmouth College</span></li>
+              <li><span class="mono">2023–25</span><span>Lab manager, Freeman Lab, Columbia University</span></li>
+              <li><span class="mono">2023</span><span>Graduated, Boston College</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ RESEARCH ============================ -->
+      <section class="section" id="research">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Research</h2>
+            <p class="section-sub">What I'm working on, what's published, and where I've presented it.</p>
+          </div>
+
+          <!-- ---------- Ongoing projects: copy an <article class="project"> to add one ---------- -->
+          <h3 class="sub">Ongoing projects</h3>
+          <div class="project-grid">
+            <article class="project">
+              <div class="project-media"><img src="imgs/web/emo-mvpa_cowen-keltner-2020.jpg" width="800" height="554" loading="lazy" alt="Map of 28 emotion categories conveyed by facial expressions, from Cowen and Keltner (2020)" /></div>
+              <div class="project-body">
+                <h4>Neural representations of mental state understanding from facial expressions</h4>
+                <p>
+                  Classic models of emotion, like the valence–arousal circumplex
+                  (<a href="https://psycnet.apa.org/fulltext/1981-25062-001.pdf" target="_blank" rel="noopener">Russell, 1980</a>)
+                  and six basic emotions
+                  (<a href="https://www.paulekman.com/wp-content/uploads/2013/07/An-Argument-For-Basic-Emotions.pdf" target="_blank" rel="noopener">Ekman, 1992</a>),
+                  are low-dimensional. Recent work suggests emotional experience is higher-dimensional
+                  and continuous (<a href="https://www.pnas.org/doi/full/10.1073/pnas.1702247114" target="_blank" rel="noopener">Cowen &amp; Keltner, 2017</a>),
+                  with faces conveying at least 28 distinct categories
+                  (<a href="https://psycnet.apa.org/fulltext/2019-32629-001.pdf" target="_blank" rel="noopener">2020</a>).
+                  In this fMRI study, we test how well competing theories of emotion account for the
+                  neural representation of naturalistic facial expressions.
+                </p>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-media"><img src="imgs/web/traitshighdim.jpg" width="800" height="450" loading="lazy" alt="Grid of diverse face stimuli arranged in a high-dimensional trait space" /></div>
+              <div class="project-body">
+                <h4>High-dimensional face–trait space</h4>
+                <p>
+                  People form personality impressions from a glimpse of a face, but most work has
+                  relied on small sets of white male faces and preselected traits. Building on
+                  <a href="https://www.nature.com/articles/s41467-021-25500-y" target="_blank" rel="noopener">Lin et al. (2021)</a>,
+                  we created an expansive face dataset diverse in gender and race, and analyze the
+                  neural structure of face–trait space and how race and gender shape facial
+                  stereotyping.
+                </p>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-media"><img src="imgs/web/neuroemoadaptation.jpg" width="800" height="376" loading="lazy" alt="Diagram of the neural adaptation paradigm with faces varying in race and emotion" /></div>
+              <div class="project-body">
+                <h4>Race and emotion neural adaptation</h4>
+                <p>
+                  With Brent Hughes, we follow up on
+                  <a href="https://www.pnas.org/doi/abs/10.1073/pnas.1822084116" target="_blank" rel="noopener">prior work (2019)</a>
+                  showing that white participants individuate white faces more, measured by neural
+                  release from adaptation. Here we test how anger and happiness moderate that effect.
+                </p>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="project-media"><img src="imgs/web/friends.jpg" width="800" height="450" loading="lazy" alt="Cast of the TV show Friends" /></div>
+              <div class="project-body">
+                <h4>Neural person representations at scale</h4>
+                <p>
+                  Six participants watched six seasons of <em>Friends</em> during fMRI scanning. We use
+                  this dataset to explore how neural representations of the characters change over
+                  time, along with several other ideas.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- ---------- Publications: copy an <li class="pub"> to add one (newest first) ---------- -->
+          <h3 class="sub">Publications</h3>
+          <ol class="pubs">
+            <li class="pub">
+              <span class="pub-year mono">2025</span>
+              <div class="pub-main">
+                <a class="pub-title" href="imgs/FajardoJNeuro2025.pdf" target="_blank" rel="noopener">Distinct brain regions combine auditory representations with different visual streams</a>
+                <p class="pub-authors"><strong>Fajardo, G.</strong>, Fang, M., &amp; Anzellotti, S.</p>
+                <p class="pub-venue"><em>The Journal of Neuroscience</em></p>
+              </div>
+              <div class="pub-links">
+                <a class="tag" href="imgs/FajardoJNeuro2025.pdf" target="_blank" rel="noopener">PDF</a>
+              </div>
+            </li>
+            <li class="pub">
+              <span class="pub-year mono">2024</span>
+              <div class="pub-main">
+                <a class="pub-title" href="imgs/paperICLR2024.pdf" target="_blank" rel="noopener">Manipulating dropout reveals an optimal balance of efficiency and robustness in biological and machine visual systems</a>
+                <p class="pub-authors">Prince, J. S., <strong>Fajardo, G.</strong>, Alvarez, G. A., &amp; Konkle, T.</p>
+                <p class="pub-venue"><em>International Conference on Learning Representations (ICLR)</em></p>
+              </div>
+              <div class="pub-links">
+                <a class="tag" href="imgs/paperICLR2024.pdf" target="_blank" rel="noopener">PDF</a>
+              </div>
+            </li>
+          </ol>
+
+          <!-- ---------- Presentations: copy a <li> to add a poster (thumb ~720px + full ~2400px in imgs/web) ---------- -->
+          <h3 class="sub">Presentations</h3>
+          <ul class="posters">
+            <li>
+              <button class="poster" type="button" data-full="imgs/web/posterSANS2024.jpg" aria-label="Open poster: The neural basis of social categorization and individuation">
+                <img src="imgs/web/posterSANS2024-thumb.jpg" width="720" height="480" loading="lazy" alt="" />
+              </button>
+              <p class="poster-title">The neural basis of social categorization and individuation</p>
+              <p class="poster-meta mono">SANS 2024 · Toronto</p>
+              <p class="poster-authors"><strong>Fajardo, G.</strong>, Chwe, J. A., Davachi, L., Freeman, J.</p>
+            </li>
+            <li>
+              <button class="poster" type="button" data-full="imgs/web/posterSPSP2024.jpg" aria-label="Open poster: The shared cognitive and neural mechanisms of trait concepts and facial stereotyping">
+                <img src="imgs/web/posterSPSP2024-thumb.jpg" width="720" height="540" loading="lazy" alt="" />
+              </button>
+              <p class="poster-title">The shared cognitive and neural mechanisms of trait concepts and facial stereotyping</p>
+              <p class="poster-meta mono">SPSP 2024 · San Diego</p>
+              <p class="poster-authors"><strong>Fajardo, G.</strong>, Hong, Y., Freeman, J.</p>
+            </li>
+            <li>
+              <button class="poster" type="button" data-full="imgs/web/posterCCN2023.jpg" aria-label="Open poster: Dropout as a tool for understanding information distribution in human and machine visual systems">
+                <img src="imgs/web/posterCCN2023-thumb.jpg" width="496" height="720" loading="lazy" alt="" />
+              </button>
+              <p class="poster-title">Dropout as a tool for understanding information distribution in human and machine visual systems</p>
+              <p class="poster-meta mono">CCN 2023 · Oxford</p>
+              <p class="poster-authors">Prince, J. S., <strong>Fajardo, G.</strong>, Alvarez, G. A., Konkle, T.</p>
+            </li>
+            <li>
+              <button class="poster" type="button" data-full="imgs/web/posterLANS2022.jpg" aria-label="Open poster: Artificial vision model features most predictive of neural data">
+                <img src="imgs/web/posterLANS2022-thumb.jpg" width="720" height="540" loading="lazy" alt="" />
+              </button>
+              <p class="poster-title">Artificial vision model features most predictive of neural data</p>
+              <p class="poster-meta mono">Leadership Alliance 2022 · Hartford</p>
+              <p class="poster-authors"><strong>Fajardo, G.</strong>, Alvarez, G. A., Konkle, T., Prince, J.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================ SIDE PROJECTS ============================ -->
+      <section class="section" id="projects">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Side projects</h2>
+            <p class="section-sub">Things I build for fun, mostly about films and football.</p>
+          </div>
+          <!-- Copy an <a class="side"> to add a project. -->
+          <div class="side-grid">
+            <a class="side" href="https://github.com/fajardgb/letterboxd-watchlist" target="_blank" rel="noopener">
+              <img class="side-icon" src="imgs/web/letterboxd.png" width="128" height="128" alt="" />
+              <div>
+                <h3>Letterboxd joint watchlist</h3>
+                <p>Find the films you and a friend both want to watch.</p>
+              </div>
+              <span class="side-link mono">GitHub <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+            </a>
+            <a class="side" href="https://github.com/fajardgb/FPL-viz" target="_blank" rel="noopener">
+              <img class="side-icon" src="imgs/web/fpl.png" width="149" height="177" alt="" />
+              <div>
+                <h3>Fantasy Premier League visualizations</h3>
+                <p>Charts for picking a better FPL squad.</p>
+              </div>
+              <span class="side-link mono">GitHub <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ RESOURCES ============================ -->
+      <section class="section" id="resources">
+        <div class="wrap split">
+          <div>
+            <h2>Resources</h2>
+            <p class="section-sub">Links I share with students and labs.</p>
+          </div>
+          <div class="link-groups">
+            <!-- Copy a <li> to add a link. -->
+            <div>
+              <h3 class="sub">Undergrad and post-bac opportunities</h3>
+              <ul class="links">
+                <li><a href="https://docs.google.com/document/d/17Vs0bX3TAjHJdHMOFhIaNyyNb_uMVhPA9_JD7v5F2iM/edit" target="_blank" rel="noopener"><span>Summer research postings</span><span class="mono">Google Doc</span></a></li>
+                <li><a href="https://docs.google.com/document/d/1SV8chVgR5LJEMjIki1zVyA0YSvO0pa7zjwFkatiWH8o/edit" target="_blank" rel="noopener"><span>Post-bac, lab manager, and RA full-time paid postings</span><span class="mono">Google Doc</span></a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="sub">Research tools</h3>
+              <ul class="links">
+                <li><a href="https://github.com/fajardgb/jsPsych-FreemanLab" target="_blank" rel="noopener"><span>jsPsych templates</span><span class="mono">GitHub</span></a></li>
+                <li><a href="https://drive.google.com/drive/folders/1_WevOVA7SzG0CRR93xN0ErRyBadDrjln?usp=drive_link" target="_blank" rel="noopener"><span>Freeman Lab coding bootcamp (summer 2024)</span><span class="mono">Drive</span></a></li>
+                <li><a href="https://drive.google.com/drive/folders/1OvnOcR07F36umBbOz6UjAxSPPT8zGjMT?usp=drive_link" target="_blank" rel="noopener"><span>Freeman Lab intro to fMRI bootcamp (summer 2024)</span><span class="mono">Drive</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ CONTACT ============================ -->
+      <section class="section" id="contact">
+        <div class="wrap split">
+          <div>
+            <h2>Get in touch</h2>
+            <p class="section-sub">Questions about my research, collaborations, or grad school advice: email is best.</p>
+          </div>
+          <ul class="contact-list">
+            <li><a href="mailto:gabriel.j.fajardo.gr@dartmouth.edu"><span>Email</span><span class="mono">gabriel.j.fajardo.gr@dartmouth.edu</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+            <li><a href="https://scholar.google.com/citations?user=LQVstzwAAAAJ&amp;hl=en" target="_blank" rel="noopener"><span>Google Scholar</span><span class="mono">Publications</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+            <li><a href="https://github.com/fajardgb" target="_blank" rel="noopener"><span>GitHub</span><span class="mono">fajardgb</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+            <li><a href="https://bsky.app/profile/gabefajardo.bsky.social" target="_blank" rel="noopener"><span>Bluesky</span><span class="mono">@gabefajardo.bsky.social</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/gabriel-fajardo-70a148247/" target="_blank" rel="noopener"><span>LinkedIn</span><span class="mono">gabriel-fajardo</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+            <li><a href="https://twitter.com/gjfajardo5" target="_blank" rel="noopener"><span>X / Twitter</span><span class="mono">@gjfajardo5</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a></li>
+          </ul>
+        </div>
+      </section>
     </main>
-    <!-- **************************** ABOUT ME **************************** -->
-    <section id="aboutme" class="content-section container">
-      <h2 class="section-header">About Me</h2>
 
-      <div class="aboutme-content-section">
-        <img src="imgs/headshot.png" alt="headshot" />
-        <p>
-          Hi! My name is Gabriel Fajardo, and I am a PhD student at Dartmouth
-          working with
-          <a href="http://markallenthornton.com/" target="_blank"
-            >Mark Thornton</a
-          >
-          and the
-          <a href="http://scraplab.org/" target="_blank"
-            >Social Computation Representation And Prediction Lab</a
-          >. My research interests are at the intersection of social psychology
-          and cognitive neuroscience, with an emphasis on computational
-          approaches, or <strong>Computational Social Neuroscience</strong>. I
-          am excited to use deep learning to model the social brain's
-          computational mechanisms and investigate the dynamics of impression
-          formation.
-
-          <br /><br />
-          I was born in Lima, Peru, but I moved to central New Jersey when I was
-          6 years old. I graduated from Boston College in Spring 2023, where I
-          worked in the
-          <a href="https://sccnlab.bc.edu/" target="_blank"
-            >Social and Cognitive Computational Neuroscience Lab</a
-          >
-          with Stefano Anzellotti. My research at BC utilized multivariate
-          statistical dependence analyses based on neural networks (MVPN) to
-          identify brain regions responsible for audio-visual integration.
-
-          <br /><br />
-          I then spent two years as a lab manager in the
-          <a href="https://www.freemanlab.org/" target="_blank"
-            >Social Cognitive and Neural Sciences Lab</a
-          >
-          at Columbia University (PI:
-          <a href="https://www.jonbfreeman.com/" target="_blank"> Jon Freeman</a
-          >), investigating facial stereotyping, the neural basis of social
-          categorization, and high-dimensional social cognition.
-
-          <br /><br />
-          Outside of research, I enjoy films, food, and footy.
-        </p>
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <span>© 2026 Gabriel Fajardo</span>
+        <span class="mono">Hanover, NH</span>
       </div>
-    </section>
-    <!-- **************************** RESEARCH **************************** -->
-    <section id="research" class="content-section container">
-      <h2 class="section-header">Research</h2>
+    </footer>
 
-      <!--  Publications -->
-      <h3 class="sub-header">Publications</h3>
-
-      <p>
-        <strong>Fajardo, G.</strong>, Fang, M., Anzellotti, S. (2025).
-        <a href="imgs/FajardoJNeuro2025.pdf" target="_blank"
-          >Distinct Brain Regions Combine Auditory Representations with
-          Different Visual Streams. </a
-        ><em>The Journal of Neuroscience.</em>
-      </p>
-
-      <br />
-
-      <p>
-        Prince, J.S., <strong>Fajardo, G.</strong>, Alvarez, G.A., Konkle, T.
-        (May, 2024).
-        <a href="imgs/paperICLR2024.pdf" target="_blank"
-          >Manipulating dropout reveals an optimal balance of efficiency and
-          robustness in biological and machine visual systems.</a
-        >
-        <em>International Conference on Learning Representations 2024</em>.
-      </p>
-      <br />
-
-      <!--  Presentations -->
-      <h3 class="sub-header">Presentations</h3>
-
-      <div class="presentation-item">
-        <p>
-          <strong>Fajardo, G.</strong>, Chwe, J.A., Davachi, L., Freeman, J.
-          (April, 2024).
-          <em>The neural basis of social categorization and individuation.</em>
-          Poster presented at the Social and Affective Neuroscience society
-          annual conference, Toronto, Canada.
-        </p>
-        <img src="imgs/posterSANS2024.png" alt="posterSANS2024" />
-      </div>
-
-      <hr />
-
-      <div class="presentation-item">
-        <p>
-          <strong>Fajardo, G.</strong>, Hong, Y., Freeman, J. (February, 2024).
-          <em
-            >The shared cognitive and neural mechanisms of trait concepts and
-            facial stereotyping.</em
-          >
-          Poster presented at the Society for Personality and Social Psychology
-          annual convention, San Diego, CA.
-        </p>
-        <img src="imgs/posterSPSP2024.png" alt="posterSPSP2024" />
-      </div>
-
-      <hr />
-
-      <div class="presentation-item">
-        <p>
-          Prince, J.S., <strong>Fajardo, G.</strong>, Alvarez, G.A., Konkle, T.
-          (August, 2023).
-          <em
-            >Dropout as a tool for understanding information distribution in
-            human and machine visual systems.</em
-          >
-          Poster presented at the Cognitive Computational Neuroscience annual
-          conference, Oxford, UK.
-        </p>
-        <img src="imgs/posterCCN2023.jpg" alt="posterCCN2023" />
-      </div>
-
-      <hr />
-
-      <div class="presentation-item">
-        <p>
-          <strong>Fajardo, G.</strong>, Alvarez, G.A., Konkle, T., Prince, J.
-          (July, 2022).
-          <em
-            >Artificial vision model features most predictive of neural
-            data.</em
-          >
-          Poster presented at the Leadership Alliance National Symposium,
-          Hartford, CT.
-        </p>
-        <img src="imgs/posterLANS2022.jpg" alt="posterLANS2022" />
-      </div>
-      <br />
-
-      <!--  Ongoing Projects -->
-      <h3 class="sub-header">Ongoing Projects</h3>
-
-      <div class="ongoing-projects">
-        <div class="project-item">
-          <h4 class="project-title">
-            Neural representations of mental state understanding from facial
-            expressions
-          </h4>
-          <div class="content-section-img-right">
-            <img
-              src="imgs/emo-mvpa_cowen-keltner-2020.png"
-              alt="emo-mvpa_cowen_keltner_2020"
-            />
-            <p>
-              Affective science has long sought to identify the core dimensions
-              underlying emotional experience. Classic models, such as the
-              two-dimensional valence-arousal circumplex model
-
-              <a
-                href="https://psycnet.apa.org/fulltext/1981-25062-001.pdf"
-                target="_blank"
-                >(Russel, 1980)</a
-              >
-              and the six basic emotion framework
-
-              <a
-                href="https://www.paulekman.com/wp-content/uploads/2013/07/An-Argument-For-Basic-Emotions.pdf"
-                target="_blank"
-                >(Ekman, 1992)</a
-              >, propose low-dimensional representations of emotion. However,
-              recent work challenges these views, suggesting that emotional
-              experience may be better captured by a higher-dimensional and
-              continuous structure
-              <a
-                href="https://www.pnas.org/doi/full/10.1073/pnas.1702247114?s=09"
-                target="_blank"
-                >(Cowen & Keltner, 2017)</a
-              >. Of particular relevance, Cowen and Keltner
-              <a
-                href="https://psycnet.apa.org/fulltext/2019-32629-001.pdf"
-                target="_blank"
-                >(2020)</a
-              >
-              demonstrated that facial expressions can reliably convey at least
-              28 distinct emotion categories. In this fMRI study, we investigate
-              how well competing theories of emotion account for the neural
-              representation of naturalistic facial expressions.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <h4 class="project-title">High dimensional face-trait space</h4>
-          <div class="content-section-img-right">
-            <img src="imgs/traitshighdim.jpg" alt="traitshighdim" />
-            <p>
-              People form personality trait impressions from the glimpse of a
-              face. Most of the work that tries to propose which specific traits
-              are inferred from the face has relied on a relatively small set of
-              white male faces and preselected trait words; however, recent work
-              from Dr. Chujun Lin
-              <a
-                href="https://www.nature.com/articles/s41467-021-25500-y"
-                target="_blank"
-                >(2021)</a
-              >
-              impressively gathers (1) 100 trait words that are commonly used to
-              describe faces, and (2) 100 facial stimuli that have maximum
-              variability in facial structure. Using Dr. Lin's methods, we have
-              created an expansive face dataset, diverse in both gender and
-              race. We plan to analyze the neural representational structure of
-              the face-trait space and the added influence of race & gender on
-              facial stereotyping.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <h4 class="project-title">Race & emotion neural adaptation</h4>
-          <div class="content-section-img-right">
-            <img src="imgs/neuroemoadaptation.jpg" alt="neuroemoadaptation" />
-            <p>
-              In collaboration with Dr. Brent Hughes, we are following up on his
-              prior research
-              <a
-                href="https://www.pnas.org/doi/abs/10.1073/pnas.1822084116"
-                target="_blank"
-                >(2019)</a
-              >, which found that white participants showed a greater tendency
-              to individuate white faces based on neural release from
-              adaptation. In this new work, we will assess how emotional
-              expressions, specifically anger and happiness, moderate this
-              effect.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <h4 class="project-title">Neural person representations at scale</h4>
-          <div class="content-section-img-right">
-            <img src="imgs/friends.jpg" alt="friends" />
-            <p>
-              Using an exciting dataset where six participants watched six
-              seasons of the popular TV show <em>Friends</em> while undergoing
-              fMRI scanning, we aim to explore how neural representations of the
-              characters change over time, along with several other intriguing
-              ideas.
-            </p>
-          </div>
-        </div>
-
-        <!-- <div class="project-item">
-          <h4 class="project-title">
-            Emergence of identity-related information vs. facial stereotypes
-          </h4>
-          <div class="content-section-img-right">
-            <img src="imgs/facevidentity.jpg" alt="facevidentity" />
-            <p>
-              We would like to test when in the processing stream
-              identity-related information emerges, and if / how this competes
-              with facial stereotyping. Utilizing several paradigms from
-              social-cognitive psychology, we aim to analyze how identity and
-              facial stereotypes interact, and when we might move past facial
-              stereotyping.
-            </p>
-          </div>
-        </div> -->
-
-        <!-- <div class="project-item">
-          <h4 class="project-title">
-            Modeling the emergence of trait attributions from faces
-          </h4>
-          <div class="content-section-img-right">
-            <img src="imgs/traitscategoryspace.jpg" alt="traitscategoryspace" />
-            <p>
-              The mechanisms by which certain facial features give rise to
-              specific trait impressions are not fully understood. Using the
-              interactive action and competition
-              <a href="https://github.com/acmiceli/IACModel" target="_blank"
-                >(IAC)</a
-              >
-              model, we aim to analyze how specific facial features inhibit and
-              exhibit the emergence of select traits.
-            </p>
-          </div>
-        </div> -->
-      </div>
-    </section>
-
-    <!-- **************************** RESOURCES **************************** -->
-    <section id="resources" class="content-section container">
-      <h2 class="section-header">Resources</h2>
-
-      <!--  Predoc resources -->
-      <h3 class="sub-header">Undergrad and Post-bac Opportunities</h3>
-      <p>
-        <a
-          href="https://docs.google.com/document/d/17Vs0bX3TAjHJdHMOFhIaNyyNb_uMVhPA9_JD7v5F2iM/edit"
-          target="_blank"
-          >Summer research postings</a
-        >
-      </p>
-
-      <p>
-        <a
-          href="https://docs.google.com/document/d/1SV8chVgR5LJEMjIki1zVyA0YSvO0pa7zjwFkatiWH8o/edit"
-          target="_blank"
-          >Post-bac, lab manager, and RA full-time paid postings</a
-        >
-      </p>
-
-      <!--  Research Tools -->
-      <h3 class="sub-header">Research tools</h3>
-
-      <p>
-        <a href="https://github.com/fajardgb/jsPsych-FreemanLab" target="_blank"
-          >jsPsych templates</a
-        >
-      </p>
-
-      <p>
-        <a
-          href="https://drive.google.com/drive/folders/1_WevOVA7SzG0CRR93xN0ErRyBadDrjln?usp=drive_link"
-          target="_blank"
-          >Freeman Lab Coding Bootcamp (summer 2024)</a
-        >
-      </p>
-
-      <p>
-        <a
-          href="https://drive.google.com/drive/folders/1OvnOcR07F36umBbOz6UjAxSPPT8zGjMT?usp=drive_link"
-          target="_blank"
-          >Freeman Lab Intro to fMRI Bootcamp (summer 2024)</a
-        >
-      </p>
-
-      <!--  Miscellaneous Tools -->
-      <h3 class="sub-header">Miscellaneous</h3>
-
-      <div class="content-section-img-left">
-        <img src="imgs/letterboxd.png" alt="Letterboxd Watchlist" />
-        <p>
-          <a
-            href="https://github.com/fajardgb/letterboxd-watchlist"
-            target="_blank"
-            >Letterboxd Joint Watchlist</a
-          >
-        </p>
-      </div>
-
-      <div class="content-section-img-left">
-        <img src="imgs/fpl.png" alt="FPL" />
-        <p>
-          <a href="https://github.com/fajardgb/FPL-viz" target="_blank"
-            >Fantasy Premier League visualizations</a
-          >
-        </p>
-      </div>
-    </section>
-
-    <!-- **************************** CONTACT **************************** -->
-
-    <section id="contact" class="content-section container">
-      <h2 class="section-header">Contact</h2>
-      <div class="contact-container">
-        <div class="contact-icons">
-          <a href="mailto:gjf2118@columbia.edu">
-            <img class="icon" src="imgs/mail.png" alt="Email" />
-          </a>
-          <a href="https://github.com/fajardgb" target="_blank">
-            <img class="icon" src="imgs/github.png" alt="GitHub" />
-          </a>
-          <a href="https://twitter.com/gjfajardo5" target="_blank">
-            <img class="icon" src="imgs/twitter.png" alt="Twitter" />
-          </a>
-          <a
-            href="https://bsky.app/profile/gabefajardo.bsky.social"
-            target="_blank"
-          >
-            <img class="icon" src="imgs/bluesky.png" alt="Bluesky" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/gabriel-fajardo-70a148247/"
-            target="_blank"
-          >
-            <img class="icon" src="imgs/linkedin.png" alt="LinkedIn" />
-          </a>
-          <a
-            href="https://scholar.google.com/citations?user=LQVstzwAAAAJ&hl=en&oi=ao"
-            target="_blank"
-          >
-            <img
-              class="icon"
-              src="imgs/graduation-cap.png"
-              alt="Google-Scholar"
-            />
-          </a>
-          <a href="imgs/GF_CV_reformat.pdf" target="_blank">
-            <img class="icon" src="imgs/cv.png" alt="CV" />
-          </a>
-        </div>
-        <div class="contact-map">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6039.759492010026!2d-73.96312715879863!3d40.808636271498365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2f63e33de0fb1%3A0xd304c1defb8278!2sSchermerhorn%20Hall!5e0!3m2!1sen!2sus!4v1712297889813!5m2!1sen!2sus"
-            width="600"
-            height="450"
-            style="border: 0"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-      </div>
-    </section>
+    <!-- Poster viewer -->
+    <dialog class="lightbox" id="lightbox" aria-label="Poster">
+      <button class="icon-btn lightbox-close" type="button" aria-label="Close poster">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <img src="imgs/web/posterSANS2024.jpg" loading="lazy" alt="" />
+    </dialog>
   </body>
 </html>
