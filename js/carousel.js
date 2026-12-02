@@ -29,7 +29,7 @@ export function mountCarousel(root, opts = {}) {
   const titles = slides.map((s) => s.querySelector(".poster-title")?.textContent.trim() ?? "");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const paused = { user: reduced, hover: false, focus: false, offscreen: false };
+  const paused = { user: reduced, hover: false, focus: false, offscreen: false, dialog: false };
   let active = 0;
   let timer = 0;
 
@@ -67,7 +67,7 @@ export function mountCarousel(root, opts = {}) {
 
   function schedule() {
     clearTimeout(timer);
-    if (paused.user || paused.hover || paused.focus || paused.offscreen || document.hidden) return;
+    if (Object.values(paused).some(Boolean) || document.hidden) return;
     timer = setTimeout(() => goTo(active + 1, false), interval);
   }
 
@@ -109,7 +109,13 @@ export function mountCarousel(root, opts = {}) {
     else if (e.key === "ArrowRight") goTo(active + 1, true);
     else return;
     e.preventDefault();
+    // A poster that had focus may now be hidden; keep focus on the featured one.
+    if (document.activeElement?.closest(".slide")) slides[active].querySelector(".poster")?.focus();
   });
+
+  // Stay put while the full-size viewer is open (script.js sends poster:close when it shuts).
+  root.addEventListener("poster:open", () => ((paused.dialog = true), schedule()));
+  root.addEventListener("poster:close", () => ((paused.dialog = false), schedule()));
 
   // Swipe (horizontal only; vertical movement stays with the page).
   let start = null;

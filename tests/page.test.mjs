@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { execSync } from "node:child_process";
 
 const read = (f) => fs.readFileSync(f, "utf8");
 const stripComments = (html) => html.replace(/<!--[\s\S]*?-->/g, "");
@@ -40,9 +41,22 @@ test("logo chips present", () => {
   assert.match(live, /src="imgs\/web\/logo-scraplab\.jpg"/);
 });
 
-test("local references exist", () => {
-  const refs = [...live.matchAll(/(?:src|href|data-full|data-src)="([^"#:]+)"/g)].map((m) => m[1]);
-  for (const r of refs) assert.ok(fs.existsSync(decodeURI(r)), `missing: ${r}`);
+// GitHub Pages is case-sensitive and only serves committed files, so compare against `git ls-files` exactly.
+const tracked = new Set(execSync("git ls-files", { encoding: "utf8" }).split("\n"));
+const findMissing = (refs, files = tracked) => refs.filter((r) => !files.has(decodeURI(r)));
+
+test("findMissing catches wrong letter case", () =>
+  assert.deepEqual(findMissing(["IMGS/web/headshot.jpg", "imgs/web/headshot.jpg"], new Set(["imgs/web/headshot.jpg"])), ["IMGS/web/headshot.jpg"]));
+
+test("local references exist in git with exact case", () => {
+  const refs = [
+    ...[...live.matchAll(/(?:src|href|data-full|data-src)="([^"#:]+)"/g)].map((m) => m[1]),
+    ...[...live.matchAll(/srcset="([^"]+)"/g)].flatMap((m) => m[1].split(",").map((c) => c.trim().split(/\s+/)[0])),
+    ...[...read("style.css").matchAll(/url\("?([^")#:]+)"?\)/g)].map((m) => m[1]),
+    ...fs.readdirSync("js").flatMap((f) => [...read(`js/${f}`).matchAll(/from "\.\/([^"]+)"/g)].map((m) => `js/${m[1]}`)),
+  ];
+  assert.ok(refs.length > 30, `only ${refs.length} refs found`);
+  assert.deepEqual(findMissing(refs), []);
 });
 
 export { read, stripComments };

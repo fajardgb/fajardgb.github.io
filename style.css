@@ -911,8 +911,7 @@ html:not(.js) .map-route {
   font-size: 13.5px;
   color: var(--ink-2);
 }
-.carousel-controls,
-.carousel-status {
+.carousel-controls {
   display: none;
 }
 
@@ -989,7 +988,17 @@ html:not(.js) .map-route {
 }
 .carousel-dots {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
+}
+/* Many posters: dots get their own row so the buttons are never pushed off a phone screen. */
+.carousel.is-live .carousel-controls:has(.carousel-dot:nth-child(7)) {
+  flex-wrap: wrap;
+}
+.carousel-controls:has(.carousel-dot:nth-child(7)) .carousel-dots {
+  order: -1;
+  flex-basis: 100%;
 }
 .carousel-dot {
   width: 24px;

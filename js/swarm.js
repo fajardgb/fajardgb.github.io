@@ -12,6 +12,11 @@ export function fitRect(srcW, srcH, boxW, boxH, pad = 0) {
   return { x: (boxW - w) / 2, y: (boxH - h) / 2, w, h };
 }
 
+/** True when a ResizeObserver size differs from the current one by at least a pixel. */
+export function sizeChanged(prev, next) {
+  return Math.abs(prev.w - next.w) >= 1 || Math.abs(prev.h - next.h) >= 1;
+}
+
 /** Grid points (every `gap` px) where RGBA data is more opaque than `threshold`. */
 export function samplePoints(alpha, w, h, gap, threshold = 128) {
   const pts = [];
@@ -40,6 +45,7 @@ export function createParticles(points, scatter) {
 export function stepParticles(p, pointer, params) {
   const { spring, damping, radius, force } = params;
   let energy = 0;
+  let farthest = 0;
   for (let o = 0; o < p.length; o += STRIDE) {
     let ax = (p[o + 4] - p[o]) * spring;
     let ay = (p[o + 5] - p[o + 1]) * spring;
@@ -58,8 +64,10 @@ export function stepParticles(p, pointer, params) {
     p[o] += p[o + 2];
     p[o + 1] += p[o + 3];
     energy += Math.abs(p[o + 2]) + Math.abs(p[o + 3]);
+    farthest = Math.max(farthest, Math.abs(p[o + 4] - p[o]), Math.abs(p[o + 5] - p[o + 1]));
   }
-  return energy > 0.01 * (p.length / STRIDE);
+  // Keep going until every particle is home: average speed alone hides a few stragglers.
+  return farthest > 0.5 || energy > 0.01 * (p.length / STRIDE);
 }
 
 /** One-shot outward push from (x, y). */
@@ -180,7 +188,10 @@ export function mountSwarm(root) {
   });
   const onVisibility = () => kick();
   let resizeTimer = 0;
-  const ro = new ResizeObserver(() => {
+  const ro = new ResizeObserver(([entry]) => {
+    // The first callback always fires on observe(); only a real size change should re-sample.
+    const r = entry.contentRect;
+    if (!sizeChanged({ w, h }, { w: r.width, h: r.height })) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(layout, 150);
   });

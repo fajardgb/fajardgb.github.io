@@ -78,6 +78,10 @@
     box.addEventListener("click", (e) => {
       if (e.target === box) box.close();
     });
-    box.addEventListener("close", () => opener && opener.focus());
+    box.addEventListener("close", () => {
+      if (!opener) return;
+      opener.focus();
+      opener.dispatchEvent(new CustomEvent("poster:close", { bubbles: true }));
+    });
   });
 })();
