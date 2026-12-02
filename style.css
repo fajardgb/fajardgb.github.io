@@ -384,7 +384,7 @@ a {
 /* ---------------------------------------------------------------- hero */
 
 .hero {
-  padding: clamp(56px, 10vw, 120px) 0 clamp(64px, 10vw, 128px);
+  padding: clamp(56px, 10vw, 120px) 0 clamp(40px, 5vw, 72px);
 }
 .hero-grid {
   display: grid;
@@ -494,7 +494,7 @@ a {
 /* ---------------------------------------------------------------- swarm */
 
 .swarm-band {
-  padding: clamp(32px, 5vw, 56px) 0 clamp(40px, 6vw, 72px);
+  padding: clamp(12px, 2vw, 24px) 0;
   border-top: 1px solid var(--line);
 }
 .swarm {
@@ -544,6 +544,10 @@ a {
 .section {
   padding: clamp(64px, 9vw, 112px) 0;
   border-top: 1px solid var(--line);
+}
+/* The swarm band is light, so the section after it starts closer. */
+.swarm-band + .section {
+  padding-top: clamp(44px, 5vw, 64px);
 }
 .section h2 {
   font-size: clamp(30px, 3.6vw, 44px);
@@ -720,7 +724,7 @@ html:not(.js) .map-arrow {
 }
 .journey-stops li {
   display: grid;
-  grid-template-columns: 28px 72px minmax(0, 1fr);
+  grid-template-columns: 32px 72px minmax(0, 1fr);
   grid-template-rows: auto auto;
   column-gap: 14px;
   align-items: baseline;
@@ -739,9 +743,21 @@ html:not(.js) .map-arrow {
   line-height: 1;
   align-self: center;
 }
+/* School logos sit on a small white tile (like the hero's logo chips) so their white backgrounds work in dark mode too. */
+.stop-logo {
+  display: block;
+  width: 32px;
+  height: 32px;
+  padding: 3px;
+  object-fit: contain;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
 .flag {
   display: block;
-  width: 22px;
+  width: 26px;
+  margin-inline: auto;
   height: auto;
   border-radius: 2px;
   box-shadow: 0 0 0 1px var(--line);

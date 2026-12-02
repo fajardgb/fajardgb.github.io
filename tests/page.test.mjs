@@ -144,3 +144,44 @@ test("country flags on the Lima and New Jersey dots", () => {
 
 // 0.65fr makes the map ~0.75x as wide; the 400px floor keeps its labels >= ~12px on mid-size screens.
 test("map is about 0.75x as wide, with a floor", () => assert.match(rule(".journey-grid"), /grid-template-columns:\s*minmax\(400px,\s*0\.65fr\)\s+minmax\(0,\s*1fr\)/));
+
+// ---- Round 4 ----
+import { legArrow } from "../tools/geo.mjs";
+const nums = (s) => s.match(/-?[\d.]+/g).map(Number);
+// Quadratic legs of a route "M x y Q cx cy x y Q ..." as [p0, c, p1].
+const legsOf = (d) => {
+  const [m, ...qs] = d.split("Q");
+  let p0 = nums(m.slice(1));
+  return qs.map((q) => { const [cx, cy, x, y] = nums(q); const leg = [p0, [cx, cy], [x, y]]; p0 = [x, y]; return leg; });
+};
+
+test("each direction arrow sits on its route leg", () => {
+  for (const cls of ["is-main", "is-inset"]) {
+    const svg = mapSvg(cls);
+    const legs = legsOf(svg.match(/class="map-route"[^>]* d="([^"]+)"/)[1]);
+    const arrows = [...svg.matchAll(/class="map-arrow"[^>]*transform="translate\(([\d.-]+) ([\d.-]+)\) rotate\(([\d.-]+)\)"/g)].map((m) => m.slice(1).map(Number));
+    assert.deepEqual(arrows, legs.map((l) => { const a = legArrow(...l); return [a.x, a.y, a.angle]; }), cls);
+  }
+});
+
+test("New Jersey -> Boston College leg stays clear of the Columbia dot", () => {
+  const svg = mapSvg("is-inset");
+  const [nj2bc] = legsOf(svg.match(/class="map-route"[^>]* d="([^"]+)"/)[1]);
+  const col = nums(svg.match(/data-stop="columbia"><circle cx="([\d.]+)" cy="([\d.]+)"/).slice(1).join(" "));
+  let min = Infinity;
+  for (let i = 0; i <= 200; i++) {
+    const t = i / 200, u = 1 - t, [p0, c, p1] = nj2bc;
+    const x = u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0], y = u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1];
+    min = Math.min(min, Math.hypot(x - col[0], y - col[1]));
+  }
+  assert.ok(min >= 24, `passes ${min.toFixed(1)} units from Columbia`);
+});
+
+test("path stops use school logos, not emoji", () => {
+  const list = live.match(/<ol class="journey-stops">([\s\S]*?)<\/ol>/)[1];
+  assert.doesNotMatch(list, /🌲|🗽|🎓/u);
+  for (const [stop, file] of [["dartmouth", "logo-dartmouth.png"], ["columbia", "stop-columbia.png"], ["bc", "stop-bc.png"], ["nj", "stop-nj.png"]]) {
+    const li = list.match(new RegExp(`<li data-stop="${stop}"[\\s\\S]*?<\\/li>`))[0];
+    assert.match(li, new RegExp(`<img class="stop-logo[^"]*" src="imgs/web/${file}"[^>]*alt=""`), stop);
+  }
+});
