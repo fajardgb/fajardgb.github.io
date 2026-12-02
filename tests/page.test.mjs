@@ -26,7 +26,7 @@ test("ongoing projects commented out, not deleted", () => {
 
 test("contact order", () => {
   const block = live.match(/<ul class="contact-list">([\s\S]*?)<\/ul>/)[1];
-  const labels = [...block.matchAll(/<a [^>]*><span>([^<]+)<\/span>/g)].map((m) => m[1]);
+  const labels = [...block.matchAll(/<a [^>]*>(?:<svg class="ci"[\s\S]*?<\/svg>)?<span>([^<]+)<\/span>/g)].map((m) => m[1]);
   assert.deepEqual(labels, ["Email", "GitHub", "Google Scholar", "Bluesky", "X / Twitter", "LinkedIn"]);
 });
 
@@ -104,4 +104,11 @@ test("hero info row: University, Lab, Advisor", () => {
 test("logos share the info row width", () => {
   assert.match(rule(".hero-affil"), /width:\s*(fit|max)-content/);
   assert.match(rule(".hero-logos"), /justify-content:\s*space-between/);
+});
+
+test("contact rows lead with an icon", () => {
+  const block = live.match(/<ul class="contact-list">([\s\S]*?)<\/ul>/)[1];
+  const anchors = [...block.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1]);
+  assert.equal(anchors.length, 6);
+  for (const a of anchors) assert.match(a, /^<svg class="ci"[^>]*aria-hidden="true"/);
 });
