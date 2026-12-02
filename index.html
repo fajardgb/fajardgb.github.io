@@ -32,6 +32,7 @@
       } catch (e) {}
     </script>
     <script src="script.js" defer></script>
+    <script type="module" src="js/init.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -241,42 +242,66 @@
             </li>
           </ol>
 
-          <!-- ---------- Presentations: copy a <li> to add a poster (thumb ~720px + full ~2400px in imgs/web) ---------- -->
+          <!-- ---------- Presentations: copy an <li class="slide"> to add a poster (thumb ~720px + full ~2400px in imgs/web) ---------- -->
           <h3 class="sub">Presentations</h3>
-          <ul class="posters">
-            <li>
-              <button class="poster" type="button" data-full="imgs/web/posterSANS2024.jpg" aria-label="Open poster: The neural basis of social categorization and individuation">
-                <img src="imgs/web/posterSANS2024-thumb.jpg" width="720" height="480" loading="lazy" alt="" />
+          <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Presentations">
+            <ul class="carousel-track">
+              <li class="slide">
+                <button class="poster" type="button" data-full="imgs/web/posterSANS2024.jpg" aria-label="Open poster: The neural basis of social categorization and individuation">
+                  <img src="imgs/web/posterSANS2024-thumb.jpg" width="720" height="480" loading="lazy" alt="" />
+                </button>
+                <div class="slide-info">
+                  <p class="poster-title">The neural basis of social categorization and individuation</p>
+                  <p class="poster-meta mono">SANS 2024 · Toronto</p>
+                  <p class="poster-authors"><strong>Fajardo, G.</strong>, Chwe, J. A., Davachi, L., Freeman, J.</p>
+                </div>
+              </li>
+              <li class="slide">
+                <button class="poster" type="button" data-full="imgs/web/posterSPSP2024.jpg" aria-label="Open poster: The shared cognitive and neural mechanisms of trait concepts and facial stereotyping">
+                  <img src="imgs/web/posterSPSP2024-thumb.jpg" width="720" height="540" loading="lazy" alt="" />
+                </button>
+                <div class="slide-info">
+                  <p class="poster-title">The shared cognitive and neural mechanisms of trait concepts and facial stereotyping</p>
+                  <p class="poster-meta mono">SPSP 2024 · San Diego</p>
+                  <p class="poster-authors"><strong>Fajardo, G.</strong>, Hong, Y., Freeman, J.</p>
+                </div>
+              </li>
+              <li class="slide">
+                <button class="poster" type="button" data-full="imgs/web/posterCCN2023.jpg" aria-label="Open poster: Dropout as a tool for understanding information distribution in human and machine visual systems">
+                  <img src="imgs/web/posterCCN2023-thumb.jpg" width="496" height="720" loading="lazy" alt="" />
+                </button>
+                <div class="slide-info">
+                  <p class="poster-title">Dropout as a tool for understanding information distribution in human and machine visual systems</p>
+                  <p class="poster-meta mono">CCN 2023 · Oxford</p>
+                  <p class="poster-authors">Prince, J. S., <strong>Fajardo, G.</strong>, Alvarez, G. A., Konkle, T.</p>
+                </div>
+              </li>
+              <li class="slide">
+                <button class="poster" type="button" data-full="imgs/web/posterLANS2022.jpg" aria-label="Open poster: Artificial vision model features most predictive of neural data">
+                  <img src="imgs/web/posterLANS2022-thumb.jpg" width="720" height="540" loading="lazy" alt="" />
+                </button>
+                <div class="slide-info">
+                  <p class="poster-title">Artificial vision model features most predictive of neural data</p>
+                  <p class="poster-meta mono">Leadership Alliance 2022 · Hartford</p>
+                  <p class="poster-authors"><strong>Fajardo, G.</strong>, Alvarez, G. A., Konkle, T., Prince, J.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="carousel-controls">
+              <button class="icon-btn carousel-prev" type="button" aria-label="Previous poster">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
               </button>
-              <p class="poster-title">The neural basis of social categorization and individuation</p>
-              <p class="poster-meta mono">SANS 2024 · Toronto</p>
-              <p class="poster-authors"><strong>Fajardo, G.</strong>, Chwe, J. A., Davachi, L., Freeman, J.</p>
-            </li>
-            <li>
-              <button class="poster" type="button" data-full="imgs/web/posterSPSP2024.jpg" aria-label="Open poster: The shared cognitive and neural mechanisms of trait concepts and facial stereotyping">
-                <img src="imgs/web/posterSPSP2024-thumb.jpg" width="720" height="540" loading="lazy" alt="" />
+              <div class="carousel-dots"></div>
+              <button class="icon-btn carousel-next" type="button" aria-label="Next poster">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
               </button>
-              <p class="poster-title">The shared cognitive and neural mechanisms of trait concepts and facial stereotyping</p>
-              <p class="poster-meta mono">SPSP 2024 · San Diego</p>
-              <p class="poster-authors"><strong>Fajardo, G.</strong>, Hong, Y., Freeman, J.</p>
-            </li>
-            <li>
-              <button class="poster" type="button" data-full="imgs/web/posterCCN2023.jpg" aria-label="Open poster: Dropout as a tool for understanding information distribution in human and machine visual systems">
-                <img src="imgs/web/posterCCN2023-thumb.jpg" width="496" height="720" loading="lazy" alt="" />
+              <button class="icon-btn carousel-toggle" type="button" aria-label="Pause slideshow">
+                <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" /></svg>
               </button>
-              <p class="poster-title">Dropout as a tool for understanding information distribution in human and machine visual systems</p>
-              <p class="poster-meta mono">CCN 2023 · Oxford</p>
-              <p class="poster-authors">Prince, J. S., <strong>Fajardo, G.</strong>, Alvarez, G. A., Konkle, T.</p>
-            </li>
-            <li>
-              <button class="poster" type="button" data-full="imgs/web/posterLANS2022.jpg" aria-label="Open poster: Artificial vision model features most predictive of neural data">
-                <img src="imgs/web/posterLANS2022-thumb.jpg" width="720" height="540" loading="lazy" alt="" />
-              </button>
-              <p class="poster-title">Artificial vision model features most predictive of neural data</p>
-              <p class="poster-meta mono">Leadership Alliance 2022 · Hartford</p>
-              <p class="poster-authors"><strong>Fajardo, G.</strong>, Alvarez, G. A., Konkle, T., Prince, J.</p>
-            </li>
-          </ul>
+            </div>
+            <p class="carousel-status visually-hidden" aria-live="polite"></p>
+          </div>
         </div>
       </section>
 

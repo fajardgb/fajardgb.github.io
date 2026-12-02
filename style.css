@@ -669,8 +669,8 @@ a {
   transform: scale(0.96);
 }
 
-/* Posters */
-.posters {
+/* Posters: grid without JS, carousel once js/carousel.js mounts (.is-live) */
+.carousel-track {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px 20px;
@@ -695,11 +695,7 @@ a {
   transition: transform 600ms var(--ease-out);
 }
 .poster:hover {
-  transform: translateY(-2px);
   border-color: var(--ink-3);
-}
-.poster:hover img {
-  transform: scale(1.03);
 }
 .poster:active {
   transform: scale(0.98);
@@ -720,6 +716,130 @@ a {
   margin-top: 4px;
   font-size: 13.5px;
   color: var(--ink-2);
+}
+.carousel-controls,
+.carousel-status {
+  display: none;
+}
+
+.carousel.is-live {
+  overflow: hidden;
+  padding: 4px 0;
+}
+.carousel.is-live .carousel-track {
+  display: grid;
+  grid-template-columns: 1fr;
+  touch-action: pan-y;
+}
+.carousel.is-live .slide {
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: min(560px, 78%);
+  transition: transform 500ms var(--ease-out), opacity 400ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+.carousel.is-live .poster img {
+  object-fit: contain;
+  object-position: center;
+}
+.carousel.is-live .slide-info {
+  text-align: center;
+  max-width: 52ch;
+  margin: 0 auto;
+  transition: opacity 300ms var(--ease-out);
+}
+.carousel.is-live .slide[data-slot="0"] {
+  z-index: 2;
+}
+.carousel.is-live .slide[data-slot="0"] .poster:hover img {
+  transform: scale(1.02);
+}
+.carousel.is-live .slide[data-slot="1"],
+.carousel.is-live .slide[data-slot="-1"] {
+  z-index: 1;
+  opacity: 0.45;
+  transform: translateX(var(--side-x, 62%)) scale(var(--side-scale, 0.72));
+}
+.carousel.is-live .slide[data-slot="-1"] {
+  transform: translateX(calc(-1 * var(--side-x, 62%))) scale(var(--side-scale, 0.72));
+}
+.carousel.is-live .slide[data-slot="1"] .poster,
+.carousel.is-live .slide[data-slot="-1"] .poster {
+  cursor: pointer;
+}
+.carousel.is-live .slide[data-slot="1"]:hover,
+.carousel.is-live .slide[data-slot="-1"]:hover {
+  opacity: 0.7;
+}
+.carousel.is-live .slide:not([data-slot="0"]) .slide-info {
+  opacity: 0;
+}
+.carousel.is-live .slide[data-slot="none"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.6);
+  transition: transform 500ms var(--ease-out), opacity 400ms var(--ease-out),
+    visibility 0s linear 500ms;
+}
+.carousel.is-live .carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.carousel-controls .icon-btn {
+  width: 44px;
+  height: 44px;
+}
+.carousel-dots {
+  display: flex;
+  align-items: center;
+}
+.carousel-dot {
+  width: 24px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.carousel-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  transition: width 300ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+.carousel-dot:hover::before {
+  background: var(--ink-3);
+}
+.carousel-dot[aria-current="true"]::before {
+  width: 20px;
+  background: var(--ink);
+}
+.carousel-toggle .i-play,
+.carousel-toggle.is-paused .i-pause {
+  display: none;
+}
+.carousel-toggle.is-paused .i-play {
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Side projects */
@@ -922,7 +1042,7 @@ a {
 /* ------------------------------------------------------------ responsive */
 
 @media (max-width: 900px) {
-  .posters {
+  .carousel:not(.is-live) .carousel-track {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .split {
@@ -1002,6 +1122,11 @@ a {
   .side-grid {
     grid-template-columns: 1fr;
   }
+  .carousel.is-live .slide {
+    width: 86%;
+    --side-x: 78%;
+    --side-scale: 0.8;
+  }
   .pub {
     grid-template-columns: 1fr;
     gap: 6px;
@@ -1031,7 +1156,7 @@ a {
 }
 
 @media (max-width: 420px) {
-  .posters {
+  .carousel:not(.is-live) .carousel-track {
     grid-template-columns: 1fr;
   }
 }

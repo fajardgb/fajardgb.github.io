@@ -71,13 +71,12 @@
     const box = document.getElementById("lightbox");
     const boxImg = box.querySelector("img");
     let opener = null;
-    document.querySelectorAll(".poster").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        opener = btn;
-        boxImg.src = btn.dataset.full;
-        boxImg.alt = btn.getAttribute("aria-label").replace(/^Open poster: /, "Poster: ");
-        box.showModal();
-      });
+    // The carousel (js/carousel.js) asks for a poster with a "poster:open" event.
+    document.addEventListener("poster:open", (e) => {
+      opener = e.target;
+      boxImg.src = e.detail.src;
+      boxImg.alt = `Poster: ${e.detail.label}`;
+      box.showModal();
     });
     box.querySelector(".lightbox-close").addEventListener("click", () => box.close());
     box.addEventListener("click", (e) => {
