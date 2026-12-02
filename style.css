@@ -469,21 +469,22 @@ a {
   object-position: 50% 30%;
 }
 
-/* Hero entrance: content is visible by default; JS adds .is-entering */
-.js [data-enter] {
-  opacity: 0;
-  transform: translateY(14px);
-  filter: blur(4px);
+/* Hero entrance: pure CSS, plays once on first paint (no JavaScript needed) */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+  }
 }
-.js .is-ready [data-enter],
-.js.is-ready [data-enter] {
-  opacity: 1;
-  transform: none;
-  filter: none;
-  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out),
-    filter 700ms var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 70ms);
+[data-enter] {
+  animation: enter 700ms var(--ease-out) both;
 }
+.hero-copy > [data-enter]:nth-child(2) { animation-delay: 70ms; }
+.hero-copy > [data-enter]:nth-child(3) { animation-delay: 140ms; }
+.hero-copy > [data-enter]:nth-child(4) { animation-delay: 210ms; }
+.hero-copy > [data-enter]:nth-child(5) { animation-delay: 280ms; }
+.hero-photo[data-enter] { animation-delay: 120ms; }
 
 /* ---------------------------------------------------------------- swarm */
 
@@ -1364,9 +1365,7 @@ html:not(.js) .map-route {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
-  .js [data-enter] {
-    opacity: 1;
-    transform: none;
-    filter: none;
+  [data-enter] {
+    animation: none;
   }
 }

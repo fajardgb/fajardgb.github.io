@@ -49,3 +49,20 @@ export { read, stripComments };
 
 test("swarm canvas lets the page scroll", () =>
   assert.match(read("style.css"), /\.swarm canvas\s*\{[^}]*touch-action:\s*pan-y/));
+
+test("hero entrance does not wait for JavaScript", () => {
+  const css = read("style.css");
+  assert.doesNotMatch(css, /\.js \[data-enter\]\s*\{[^}]*opacity:\s*0/);
+  assert.match(css, /\[data-enter\]\s*\{[^}]*animation:/);
+});
+
+test("carousel slides are not list items (role=group needs a neutral element)", () => {
+  assert.doesNotMatch(live, /<ul class="carousel-track">/);
+  assert.doesNotMatch(live, /<li class="slide">/);
+});
+
+test("headshot offers smaller sizes for small screens", () =>
+  assert.match(live, /<img src="imgs\/web\/headshot\.jpg"[^>]*srcset="[^"]*headshot-240\.jpg 240w/));
+
+test("below-the-fold swarm logo loads lazily", () =>
+  assert.match(live, /<img class="swarm-fallback"[^>]*loading="lazy"/));

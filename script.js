@@ -1,13 +1,9 @@
-// Small enhancements: theme toggle, mobile menu, active nav, hero entrance, poster viewer.
+// Small enhancements: theme toggle, mobile menu, active nav, poster viewer.
 (function () {
   const root = document.documentElement;
   root.classList.add("js");
 
-  // Hero entrance (content stays visible if this never runs)
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("[data-enter]").forEach((el, i) => el.style.setProperty("--i", i));
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("is-ready")));
-
     // Theme toggle
     const themeBtn = document.getElementById("theme-toggle");
     const isDark = () =>
