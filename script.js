@@ -41,6 +41,30 @@
       }
     });
 
+    // In-page links (nav, "Get in touch", skip link) scroll to their section without adding
+    // "#contact" and the like to the address. Without JavaScript they work as ordinary anchors.
+    const goTo = (id) => {
+      const target = id === "top" ? document.body : document.getElementById(id);
+      if (!target) return false;
+      if (id === "top") window.scrollTo({ top: 0 });
+      else target.scrollIntoView();
+      // Move keyboard focus along with the view, without a second jump.
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      return true;
+    };
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (goTo(a.getAttribute("href").slice(1))) e.preventDefault();
+    });
+    // A shared link like /#contact still opens at Contact; then the address is tidied up.
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      history.replaceState(null, "", location.pathname + location.search);
+      if (document.getElementById(id)) document.getElementById(id).scrollIntoView({ behavior: "instant" });
+    }
+
     // Header border once scrolled
     const header = document.querySelector(".site-header");
     const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
