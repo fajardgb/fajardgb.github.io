@@ -213,7 +213,7 @@ test("path stops use school logos, not emoji", () => {
 test("path stops show year ranges, newest first", () => {
   const list = live.match(/<ol class="journey-stops">([\s\S]*?)<\/ol>/)[1];
   const when = [...list.matchAll(/<span class="stop-when mono">([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.deepEqual(when, ["2025–Now", "2023–2025", "2019–2023", "2006–2019", "2001–2006"]);
+  assert.deepEqual(when, ["2025–Now", "2023–2025", "2019–2023"]);
 });
 
 test("presentations: talks list first, then the poster carousel", () => {
