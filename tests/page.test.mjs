@@ -239,3 +239,19 @@ test("only linked titles react to hover", () => {
   assert.ok(rule("a.pub-title:hover"));
   assert.equal(rule(".pub-title:hover"), "");
 });
+
+test("side projects include the jsPsych plugin", () => {
+  const sec = live.match(/<section[^>]*id="projects"[\s\S]*?<\/section>/)[0];
+  assert.match(sec, /<a class="side" href="https:\/\/github\.com\/jspsych\/jspsych-contrib\/tree\/main\/packages\/plugin-video-text-response"[^>]*>\s*<img class="side-icon" src="imgs\/web\/jspsych\.jpg"/);
+});
+
+test("the fantasy football project links to both the extension and the code", () => {
+  const sec = live.match(/<section[^>]*id="projects"[\s\S]*?<\/section>/)[0];
+  const card = sec.match(/<div class="side">([\s\S]*?)<\/div>\s*<\/div>/);
+  assert.ok(card, "two-link card is a div, so its links are not nested in another link");
+  const links = [...card[1].matchAll(/<a class="side-link mono" href="([^"]+)"[^>]*>([^<]+?)\s*</g)].map((m) => [m[2], m[1]]);
+  assert.deepEqual(links, [
+    ["Chrome extension", "https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe"],
+    ["GitHub", "https://github.com/fajardgb/espn-fantasy-football-schedule-permutations"],
+  ]);
+});

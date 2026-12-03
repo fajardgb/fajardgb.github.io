@@ -1152,11 +1152,11 @@ a.pub-title:hover {
   text-decoration: none;
   transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
-.side:hover {
+a.side:hover {
   transform: translateY(-2px);
   border-color: var(--ink-3);
 }
-.side:active {
+a.side:active {
   transform: scale(0.99);
 }
 .side-icon {
@@ -1189,11 +1189,28 @@ a.pub-title:hover {
 .side-link .i {
   transition: transform 200ms var(--ease-out);
 }
-.side:hover .side-link {
+a.side:hover .side-link,
+a.side-link:hover {
   color: var(--accent);
 }
-.side:hover .side-link .i {
+a.side:hover .side-link .i,
+a.side-link:hover .i {
   transform: translate(2px, -2px);
+}
+/* A card with several links: the card itself is not a link, so each link is its own tap target. */
+.side-links {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin: -12px 0;
+}
+a.side-link {
+  min-height: 44px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
 }
 
 /* Resources */
