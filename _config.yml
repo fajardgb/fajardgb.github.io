@@ -1,0 +1,6 @@
+# GitHub Pages: working files that stay in the repo but are not published on the site.
+exclude:
+  - docs
+  - tests
+  - tools
+  - PRODUCT.md
