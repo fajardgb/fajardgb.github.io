@@ -113,12 +113,12 @@ test("contact rows lead with an icon", () => {
   for (const a of anchors) assert.match(a, /^<svg class="ci"[^>]*aria-hidden="true"/);
 });
 
-test("swarm lives in About, under its heading, not in a band of its own", () => {
+test("About holds the bio, then the map with its list, then the swarm last", () => {
   assert.doesNotMatch(live, /class="swarm-band"/);
   const about = live.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)[0];
-  const side = about.match(/<div class="about-side">([\s\S]*?)<div class="prose">/);
-  assert.ok(side, "About has a side column before the bio");
-  assert.match(side[1], /<h2[^>]*>About<\/h2>[\s\S]*data-swarm/);
+  const grid = about.match(/<div class="wrap about-grid">([\s\S]*)<\/div>\s*<\/section>/);
+  assert.ok(grid, "one grid holds the whole section");
+  assert.match(grid[1], /<h2[^>]*>About<\/h2>[\s\S]*class="prose"[\s\S]*data-journey[\s\S]*journey-maps[\s\S]*journey-stops[\s\S]*data-swarm/);
 });
 
 test("swarm has no hint caption", () => {

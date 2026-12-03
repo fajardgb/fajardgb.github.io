@@ -502,22 +502,6 @@ a {
 
 /* ---------------------------------------------------------------- swarm */
 
-/* The swarm shares a grid cell with the About heading: heading at the top, swarm centred on the
-   height of the bio. The equal block margins keep it clear of the heading if the bio gets short. */
-.about-side {
-  display: grid;
-  align-self: stretch;
-}
-.about-side > * {
-  grid-area: 1 / 1;
-}
-.about-side h2 {
-  align-self: start;
-}
-.about-side .swarm {
-  align-self: center;
-  margin-block: 72px;
-}
 .swarm {
   position: relative;
   aspect-ratio: 1190 / 690;
@@ -600,7 +584,20 @@ a {
   margin-top: 0;
 }
 
-/* About */
+/* About: heading, bio, path map with its list, then the swarm. Stacked here; side by side from
+   1120px (see "About, side by side" below the journey styles). */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 56px);
+}
+.about-grid h2 {
+  margin-bottom: calc(-1 * clamp(8px, 2vw, 24px));
+}
+.about-grid .swarm {
+  width: min(100%, 340px);
+  justify-self: center;
+}
 .prose {
   max-width: 68ch;
   color: var(--ink-2);
@@ -614,9 +611,6 @@ a {
 }
 
 /* Journey: dotted map + stops (js/journey.js syncs hover/focus and draws the route) */
-.journey {
-  margin-top: clamp(56px, 7vw, 88px);
-}
 .journey-grid {
   display: grid;
   grid-template-columns: minmax(400px, 0.65fr) minmax(0, 1fr);
@@ -805,6 +799,57 @@ html:not(.js) .map-arrow {
   .map-arrow {
     opacity: 1;
     transition: none;
+  }
+}
+
+/* About, side by side: bio | map | list, with the swarm closing the right-hand side.
+   The map keeps its 400px so its labels stay readable; the list goes compact instead. */
+@media (min-width: 1120px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr) 624px;
+    grid-template-rows: auto auto 1fr;
+    gap: 28px clamp(32px, 4vw, 48px);
+  }
+  .about-grid h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 8px;
+  }
+  .about-grid .prose {
+    grid-row: 2 / span 2;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .about-grid .swarm {
+    grid-column: 2;
+    align-self: center;
+  }
+  .journey-grid {
+    grid-template-columns: 400px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .journey-stops li {
+    grid-template-columns: 32px minmax(0, 1fr);
+    grid-template-rows: auto;
+    column-gap: 12px;
+    padding: 12px 4px;
+  }
+  .stop-mark {
+    grid-row: 1 / span 3;
+  }
+  .stop-place {
+    grid-area: 1 / 2;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .stop-when {
+    grid-area: 2 / 2;
+    font-size: 12.5px;
+  }
+  .stop-role {
+    grid-area: 3 / 2;
+    font-size: 13px;
+    line-height: 1.4;
+    text-wrap: balance;
   }
 }
 
@@ -1366,14 +1411,6 @@ a.side-link {
   }
   .split {
     grid-template-columns: 1fr;
-  }
-  /* Stacked: heading, then the swarm centred over the bio. */
-  .about-side {
-    display: block;
-  }
-  .about-side .swarm {
-    max-width: 340px;
-    margin: 16px auto 0;
   }
 }
 

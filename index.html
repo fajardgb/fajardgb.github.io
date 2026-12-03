@@ -101,16 +101,9 @@
 
       <!-- ============================ ABOUT ============================ -->
       <section class="section" id="about">
-        <div class="wrap split">
-          <div class="about-side">
-            <!-- --lsb on h1/h2: the space the font leaves before the first letter, in em (see style.css) -->
-            <h2 style="--lsb: 0.02">About</h2>
-            <!-- Interactive pixel swarm of the two-heads logo (js/swarm.js) -->
-            <div class="swarm" data-swarm>
-              <img class="swarm-fallback" src="imgs/web/logo-heads.png" width="1190" height="690" loading="lazy" alt="Two heads facing each other: one holds a brain, the other gears" />
-              <canvas aria-hidden="true"></canvas>
-            </div>
-          </div>
+        <div class="wrap about-grid">
+          <!-- --lsb on h1/h2: the space the font leaves before the first letter, in em (see style.css) -->
+          <h2 style="--lsb: 0.02">About</h2>
           <div class="prose">
             <p>
               I'm a PhD student at Dartmouth working with
@@ -139,45 +132,50 @@
             </p>
             <p>Outside of research, I enjoy films, food, and footy.</p>
           </div>
-        </div>
-        <div class="wrap journey" data-journey>
-          <h3 class="sub">Path so far</h3>
-          <div class="journey-grid">
-            <div class="journey-maps">
-              <div class="journey-map is-main">
-                <div class="map-dots"></div>
-                <svg class="map-overlay" viewBox="0 0 600 658.5" aria-hidden="true">
-                  <rect class="map-inset-box" x="201.4" y="43.9" width="60" height="52.7" />
-                  <path class="map-leader" d="M261.4 43.9 288 13.2M261.4 96.6 288 373" />
-                  <path class="map-route" pathLength="1" d="M196.8 544.8Q330 320 218.6 85.2" />
-                  <!-- Direction arrows sit at each leg's midpoint: positions from legArrow() in tools/geo.mjs. -->
-                  <path class="map-arrow" d="M-7 -7 1 0-7 7" transform="translate(268.8 317.5) rotate(-87.3)" />
-                  <g class="map-stop" data-stop="lima"><circle cx="196.8" cy="544.8" r="6.5" /><svg class="map-flag" x="210" y="536.8" width="24" height="16" viewBox="0 0 3 2"><rect width="1" height="2" fill="#D91023" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#D91023" /><rect class="flag-edge" width="3" height="2" /></svg><text x="241" y="551">Lima</text></g>
-                </svg>
+          <div class="journey" data-journey>
+            <h3 class="sub">Path so far</h3>
+            <div class="journey-grid">
+              <div class="journey-maps">
+                <div class="journey-map is-main">
+                  <div class="map-dots"></div>
+                  <svg class="map-overlay" viewBox="0 0 600 658.5" aria-hidden="true">
+                    <rect class="map-inset-box" x="201.4" y="43.9" width="60" height="52.7" />
+                    <path class="map-leader" d="M261.4 43.9 288 13.2M261.4 96.6 288 373" />
+                    <path class="map-route" pathLength="1" d="M196.8 544.8Q330 320 218.6 85.2" />
+                    <!-- Direction arrows sit at each leg's midpoint: positions from legArrow() in tools/geo.mjs. -->
+                    <path class="map-arrow" d="M-7 -7 1 0-7 7" transform="translate(268.8 317.5) rotate(-87.3)" />
+                    <g class="map-stop" data-stop="lima"><circle cx="196.8" cy="544.8" r="6.5" /><svg class="map-flag" x="210" y="536.8" width="24" height="16" viewBox="0 0 3 2"><rect width="1" height="2" fill="#D91023" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#D91023" /><rect class="flag-edge" width="3" height="2" /></svg><text x="241" y="551">Lima</text></g>
+                  </svg>
+                </div>
+                <div class="journey-map is-inset">
+                  <div class="map-dots"></div>
+                  <svg class="map-overlay" viewBox="0 0 360 415.2" aria-hidden="true">
+                    <path class="map-route" pathLength="1" d="M102.9 325.3Q230 330 274.1 184.1Q220.2 261.2 130.6 290Q150.6 180.1 216.5 90" />
+                    <path class="map-arrow" d="M-9 -9 1 0-9 9" transform="translate(209.3 292.3) rotate(-39.5)" />
+                    <path class="map-arrow" d="M-9 -9 1 0-9 9" transform="translate(211.3 249.1) rotate(143.6)" />
+                    <path class="map-arrow" d="M-9 -9 1 0-9 9" transform="translate(162.1 185.1) rotate(-66.8)" />
+                    <g class="map-stop" data-stop="nj"><circle cx="102.9" cy="325.3" r="9" /><svg class="map-flag" x="114" y="337" width="29" height="20" viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff" /><path d="M0 0h20v2H0zM0 4h20v2H0zM0 8h20v2H0zM0 12h20v2H0z" fill="#B22234" /><rect width="9" height="8" fill="#0A3161" /><rect class="flag-edge" width="20" height="14" /></svg><text x="151" y="355">New Jersey</text></g>
+                    <g class="map-stop" data-stop="columbia"><circle cx="130.6" cy="290" r="9" /><text x="146" y="281">Columbia</text></g>
+                    <g class="map-stop" data-stop="bc"><circle cx="274.1" cy="184.1" r="9" /><text x="352" y="163" text-anchor="end">Boston College</text></g>
+                    <g class="map-stop" data-stop="dartmouth"><circle cx="216.5" cy="90" r="9" /><text x="232" y="82">Dartmouth</text></g>
+                  </svg>
+                </div>
               </div>
-              <div class="journey-map is-inset">
-                <div class="map-dots"></div>
-                <svg class="map-overlay" viewBox="0 0 360 415.2" aria-hidden="true">
-                  <path class="map-route" pathLength="1" d="M102.9 325.3Q230 330 274.1 184.1Q220.2 261.2 130.6 290Q150.6 180.1 216.5 90" />
-                  <path class="map-arrow" d="M-9 -9 1 0-9 9" transform="translate(209.3 292.3) rotate(-39.5)" />
-                  <path class="map-arrow" d="M-9 -9 1 0-9 9" transform="translate(211.3 249.1) rotate(143.6)" />
-                  <path class="map-arrow" d="M-9 -9 1 0-9 9" transform="translate(162.1 185.1) rotate(-66.8)" />
-                  <g class="map-stop" data-stop="nj"><circle cx="102.9" cy="325.3" r="9" /><svg class="map-flag" x="114" y="337" width="29" height="20" viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff" /><path d="M0 0h20v2H0zM0 4h20v2H0zM0 8h20v2H0zM0 12h20v2H0z" fill="#B22234" /><rect width="9" height="8" fill="#0A3161" /><rect class="flag-edge" width="20" height="14" /></svg><text x="151" y="355">New Jersey</text></g>
-                  <g class="map-stop" data-stop="columbia"><circle cx="130.6" cy="290" r="9" /><text x="146" y="281">Columbia</text></g>
-                  <g class="map-stop" data-stop="bc"><circle cx="274.1" cy="184.1" r="9" /><text x="352" y="163" text-anchor="end">Boston College</text></g>
-                  <g class="map-stop" data-stop="dartmouth"><circle cx="216.5" cy="90" r="9" /><text x="232" y="82">Dartmouth</text></g>
-                </svg>
-              </div>
-            </div>
 
-            <!-- Stops, newest first: copy an <li> to add a stop, and add its <g class="map-stop"> marker in the map above. -->
-            <ol class="journey-stops">
-              <li data-stop="dartmouth" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/logo-dartmouth.png" width="234" height="240" alt="" /></span><span class="stop-when mono">2025–Now</span><span class="stop-place">Dartmouth College</span><span class="stop-role">PhD · SCRAP Lab</span></li>
-              <li data-stop="columbia" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-columbia.png" width="76" height="67" alt="" /></span><span class="stop-when mono">2023–2025</span><span class="stop-place">Columbia University</span><span class="stop-role">Lab manager · Freeman Lab</span></li>
-              <li data-stop="bc" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-bc.png" width="68" height="67" alt="" /></span><span class="stop-when mono">2019–2023</span><span class="stop-place">Boston College</span><span class="stop-role">Undergrad · Anzellotti lab</span></li>
-              <li data-stop="nj" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-nj.png" width="67" height="66" alt="" /></span><span class="stop-when mono">2006–2019</span><span class="stop-place">Central New Jersey</span><span class="stop-role">Grew up</span></li>
-              <li data-stop="lima" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-peru.png" width="96" height="96" alt="" /></span><span class="stop-when mono">2001–2006</span><span class="stop-place">Lima, Peru</span><span class="stop-role">Where it started</span></li>
-            </ol>
+              <!-- Stops, newest first: copy an <li> to add a stop, and add its <g class="map-stop"> marker in the map above. -->
+              <ol class="journey-stops">
+                <li data-stop="dartmouth" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/logo-dartmouth.png" width="234" height="240" alt="" /></span><span class="stop-when mono">2025–Now</span><span class="stop-place">Dartmouth College</span><span class="stop-role">PhD · SCRAP Lab</span></li>
+                <li data-stop="columbia" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-columbia.png" width="76" height="67" alt="" /></span><span class="stop-when mono">2023–2025</span><span class="stop-place">Columbia University</span><span class="stop-role">Lab manager · Freeman Lab</span></li>
+                <li data-stop="bc" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-bc.png" width="68" height="67" alt="" /></span><span class="stop-when mono">2019–2023</span><span class="stop-place">Boston College</span><span class="stop-role">Undergrad · Anzellotti lab</span></li>
+                <li data-stop="nj" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-nj.png" width="67" height="66" alt="" /></span><span class="stop-when mono">2006–2019</span><span class="stop-place">Central New Jersey</span><span class="stop-role">Grew up</span></li>
+                <li data-stop="lima" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-peru.png" width="96" height="96" alt="" /></span><span class="stop-when mono">2001–2006</span><span class="stop-place">Lima, Peru</span><span class="stop-role">Where it started</span></li>
+              </ol>
+            </div>
+          </div>
+          <!-- Interactive pixel swarm of the two-heads logo (js/swarm.js) -->
+          <div class="swarm" data-swarm>
+            <img class="swarm-fallback" src="imgs/web/logo-heads.png" width="1190" height="690" loading="lazy" alt="Two heads facing each other: one holds a brain, the other gears" />
+            <canvas aria-hidden="true"></canvas>
           </div>
         </div>
       </section>
