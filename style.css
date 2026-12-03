@@ -821,7 +821,7 @@ html:not(.js) .map-arrow {
   }
   .about-grid .swarm {
     grid-column: 2;
-    align-self: center;
+    align-self: end; /* level with the end of the bio, however long it gets */
   }
   .journey-grid {
     grid-template-columns: 400px minmax(0, 1fr);

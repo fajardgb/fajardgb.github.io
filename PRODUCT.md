@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-A personal academic home page for Gabriel Fajardo, PhD student at Dartmouth (Thornton lab / SCRAP Lab). It shows research (publications, posters, ongoing fMRI and deep-learning projects), side projects (Letterboxd joint watchlist, Fantasy Premier League visualizations), resources for students, and how to get in touch. Success: the site serves both jobs equally — research credibility and personal identity. Failing either one means it doesn't feel like Gabriel.
+A personal academic home page for Gabriel Fajardo, PhD candidate at Dartmouth (Thornton lab / SCRAP Lab). It shows research (publications, posters, ongoing fMRI and deep-learning projects), side projects (Letterboxd joint watchlist, Fantasy Premier League visualizations), resources for students, and how to get in touch. Success: the site serves both jobs equally — research credibility and personal identity. Failing either one means it doesn't feel like Gabriel.
 
 ## Positioning
 
