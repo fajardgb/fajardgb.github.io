@@ -151,6 +151,14 @@ h4 {
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
+/* Every letter carries some empty space on its left, and it grows with font size, so big headings
+   look indented next to the text below. --lsb is that space for the heading's first letter (em);
+   pulling it back puts the visible edge at --ink-x, where smaller text starts.
+   A 0.02 · C 0.042 · G 0.043 · R 0.08 · S 0.054 · anything else falls back to 0.05. */
+h1,
+h2 {
+  margin-left: min(0px, calc(var(--ink-x, 1.25px) - var(--lsb, 0.05) * 1em));
+}
 
 a {
   color: inherit;
@@ -393,6 +401,7 @@ a {
   align-items: center;
 }
 .hero h1 {
+  --ink-x: 2px; /* the lede's "I" starts here */
   font-size: clamp(44px, 7.2vw, 88px);
   line-height: 1;
   letter-spacing: -0.035em;
@@ -493,9 +502,21 @@ a {
 
 /* ---------------------------------------------------------------- swarm */
 
-/* The swarm sits under the About heading; its box keeps the logo's shape. */
+/* The swarm shares a grid cell with the About heading: heading at the top, swarm centred on the
+   height of the bio. The equal block margins keep it clear of the heading if the bio gets short. */
+.about-side {
+  display: grid;
+  align-self: stretch;
+}
+.about-side > * {
+  grid-area: 1 / 1;
+}
+.about-side h2 {
+  align-self: start;
+}
 .about-side .swarm {
-  margin-top: clamp(16px, 2.5vw, 32px);
+  align-self: center;
+  margin-block: 72px;
 }
 .swarm {
   position: relative;
@@ -525,17 +546,6 @@ a {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .swarm-fallback {
     filter: invert(1);
-  }
-}
-.swarm-hint {
-  margin-top: 8px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--ink-3);
-}
-@media (prefers-reduced-motion: reduce) {
-  .swarm-hint {
-    display: none;
   }
 }
 
@@ -1330,9 +1340,13 @@ html:not(.js) .map-arrow {
   .split {
     grid-template-columns: 1fr;
   }
-  .about-side .swarm,
-  .about-side .swarm-hint {
+  /* Stacked: heading, then the swarm centred over the bio. */
+  .about-side {
+    display: block;
+  }
+  .about-side .swarm {
     max-width: 340px;
+    margin: 16px auto 0;
   }
 }
 

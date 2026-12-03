@@ -32,7 +32,7 @@ test("contact order", () => {
 
 test("contact heading and phrase", () => {
   const sec = live.match(/<section[^>]*id="contact"[\s\S]*?<\/section>/)[0];
-  assert.match(sec, /<h2>Contact<\/h2>/);
+  assert.match(sec, /<h2[^>]*>Contact<\/h2>/);
   assert.match(sec, /get in touch/i);
 });
 
@@ -118,7 +118,25 @@ test("swarm lives in About, under its heading, not in a band of its own", () => 
   const about = live.match(/<section[^>]*id="about"[\s\S]*?<\/section>/)[0];
   const side = about.match(/<div class="about-side">([\s\S]*?)<div class="prose">/);
   assert.ok(side, "About has a side column before the bio");
-  assert.match(side[1], /<h2>About<\/h2>[\s\S]*data-swarm[\s\S]*class="swarm-hint/);
+  assert.match(side[1], /<h2[^>]*>About<\/h2>[\s\S]*data-swarm/);
+});
+
+test("swarm has no hint caption", () => {
+  assert.doesNotMatch(live, /swarm-hint|Hover or tap/);
+  assert.doesNotMatch(css, /swarm-hint/);
+});
+
+// Space Geist leaves to the left of each first letter at weight 600, in em (measured in the browser).
+const LSB = { A: "0.02", C: "0.042", G: "0.043", R: "0.08", S: "0.054" };
+
+test("large headings cancel their first letter's built-in left space", () => {
+  const heads = [...live.matchAll(/<h([12])([^>]*)>([^<]+)<\/h\1>/g)];
+  assert.ok(heads.length >= 6);
+  for (const [, , attrs, text] of heads) {
+    const want = LSB[text.trim()[0]];
+    assert.ok(want, `measure the left space of "${text.trim()[0]}" and add it to LSB`);
+    assert.ok(attrs.includes(`style="--lsb: ${want}"`), `${text}: expected --lsb: ${want}`);
+  }
 });
 
 test("each paper has a figure button that opens full size", () => {
