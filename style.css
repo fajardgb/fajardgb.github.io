@@ -806,7 +806,7 @@ html:not(.js) .map-arrow {
    The map keeps its 400px so its labels stay readable; the list goes compact instead. */
 @media (min-width: 1120px) {
   .about-grid {
-    grid-template-columns: minmax(0, 1fr) 624px;
+    grid-template-columns: minmax(0, 1fr) 636px;
     grid-template-rows: auto auto 1fr;
     gap: 28px clamp(32px, 4vw, 48px);
   }
@@ -847,9 +847,8 @@ html:not(.js) .map-arrow {
   }
   .stop-role {
     grid-area: 3 / 2;
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.4;
-    text-wrap: balance;
   }
 }
 
