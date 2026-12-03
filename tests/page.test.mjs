@@ -274,3 +274,10 @@ test("visibility observers read the newest entry, not the first", () => {
     assert.doesNotMatch(read(f), /IntersectionObserver\(\s*\(\[entry\]\)/, f);
   }
 });
+
+test("resources: heading, then the two link groups side by side, no subtitle", () => {
+  const sec = live.match(/<section[^>]*id="resources"[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(sec, /section-sub|class="wrap split"/);
+  assert.match(sec, /<h2[^>]*>Resources<\/h2>\s*<div class="link-groups">/);
+  assert.match(rule(".link-groups"), /grid-template-columns:\s*repeat\(2,/);
+});

@@ -1334,11 +1334,20 @@ a.side-link {
 }
 
 /* Resources */
-.link-groups .sub {
-  margin-top: 40px;
+/* Two groups side by side under the heading; stacked on narrow screens. */
+.link-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(32px, 5vw, 64px);
+  margin-top: clamp(24px, 3vw, 36px);
 }
-.link-groups > div:first-child .sub {
-  margin-top: 0;
+.link-groups .sub {
+  margin: 0 0 16px;
+}
+@media (max-width: 760px) {
+  .link-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .links {
   border-top: 1px solid var(--line);
