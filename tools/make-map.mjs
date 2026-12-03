@@ -8,7 +8,8 @@ const SOURCE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/m
 const CACHE = new URL("./.cache/ne_50m_land.geojson", import.meta.url);
 
 const MAPS = {
-  americas: { box: { lonMin: -100, lonMax: -30, latMin: -25, latMax: 50 }, width: 600, step: 1.25, out: "imgs/web/map-americas.svg" },
+  // Runs down to Cape Horn: the page shows as much of the south as it needs to match the bio's height.
+  americas: { box: { lonMin: -100, lonMax: -30, latMin: -56, latMax: 50, refLat: 12.5 }, width: 600, step: 1.25, out: "imgs/web/map-americas.svg" },
   northeast: { box: { lonMin: -76.5, lonMax: -69.5, latMin: 39, latMax: 45 }, width: 360, step: 0.12, out: "imgs/web/map-northeast.svg" },
 };
 

@@ -197,8 +197,9 @@ export function mountSwarm(root) {
     });
   }
 
-  const io = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  const io = new IntersectionObserver((entries) => {
+    // Several changes can arrive in one batch; the last one is the current state.
+    visible = entries.at(-1).isIntersecting;
     if (visible) kick();
     else if (raf) (cancelAnimationFrame(raf), (raf = 0));
   });

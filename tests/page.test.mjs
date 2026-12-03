@@ -202,7 +202,7 @@ test("New Jersey -> Boston College leg stays clear of the Columbia dot", () => {
 });
 
 test("path stops use school logos, not emoji", () => {
-  const list = live.match(/<ol class="journey-stops">([\s\S]*?)<\/ol>/)[1];
+  const list = live.match(/<ol class="journey-stops"[^>]*>([\s\S]*?)<\/ol>/)[1];
   assert.doesNotMatch(list, /🌲|🗽|🎓/u);
   for (const [stop, file] of [["dartmouth", "logo-dartmouth.png"], ["columbia", "stop-columbia.png"], ["bc", "stop-bc.png"], ["nj", "stop-nj.png"], ["lima", "stop-peru.png"]]) {
     const li = list.match(new RegExp(`<li data-stop="${stop}"[\\s\\S]*?<\\/li>`))[0];
@@ -211,7 +211,7 @@ test("path stops use school logos, not emoji", () => {
 });
 
 test("path stops show year ranges, newest first", () => {
-  const list = live.match(/<ol class="journey-stops">([\s\S]*?)<\/ol>/)[1];
+  const list = live.match(/<ol class="journey-stops"[^>]*>([\s\S]*?)<\/ol>/)[1];
   const when = [...list.matchAll(/<span class="stop-when mono">([^<]+)<\/span>/g)].map((m) => m[1]);
   assert.deepEqual(when, ["2025–Now", "2023–2025", "2019–2023"]);
 });
@@ -254,4 +254,22 @@ test("the fantasy football project links to both the extension and the code", ()
     ["Chrome extension", "https://chromewebstore.google.com/detail/fantasy-schedule-luck/aafakedchiniicgoplifmjhenajdkpfe"],
     ["GitHub", "https://github.com/fajardgb/espn-fantasy-football-schedule-permutations"],
   ]);
+});
+
+test("the path has no visible heading, but the list still has a name for screen readers", () => {
+  assert.doesNotMatch(live, /<h\d[^>]*>Path so far</);
+  assert.match(live, /<ol class="journey-stops" aria-label="Path so far">/);
+});
+
+test("the americas map reaches Cape Horn and its overlay uses the same canvas", () => {
+  const box = read("imgs/web/map-americas.svg").match(/viewBox="([^"]+)"/)[1];
+  assert.equal(box, "0 0 600 930.6");
+  assert.ok(mapSvg("is-main").includes(`viewBox="${box}"`));
+});
+
+// A busy browser can deliver "off screen, on screen" in one batch; the last entry is the current state.
+test("visibility observers read the newest entry, not the first", () => {
+  for (const f of ["js/swarm.js", "js/carousel.js", "js/journey.js"]) {
+    assert.doesNotMatch(read(f), /IntersectionObserver\(\s*\(\[entry\]\)/, f);
+  }
 });

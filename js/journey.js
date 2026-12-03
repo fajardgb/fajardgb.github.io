@@ -15,8 +15,8 @@ export function mountJourney(root) {
   });
 
   const io = new IntersectionObserver(
-    ([entry]) => {
-      if (!entry.isIntersecting) return;
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
       root.classList.add("is-drawn");
       io.disconnect();
     },

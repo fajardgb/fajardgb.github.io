@@ -139,18 +139,19 @@
             <p>I was born in Lima, Peru and grew up in central New Jersey.</p>
           </div>
           <div class="journey" data-journey>
-            <h3 class="sub">Path so far</h3>
             <div class="journey-grid">
               <div class="journey-maps">
                 <div class="journey-map is-main">
                   <div class="map-dots"></div>
-                  <svg class="map-overlay" viewBox="0 0 600 658.5" aria-hidden="true">
+                  <svg class="map-overlay" viewBox="0 0 600 930.6" aria-hidden="true">
                     <rect class="map-inset-box" x="201.4" y="43.9" width="60" height="52.7" />
-                    <path class="map-leader" d="M261.4 43.9 288 13.2M261.4 96.6 288 373" />
+                    <!-- Zoom lines from the box to the detail map: one pair for when it sits over the ocean, one for when it sits above. -->
+                    <path class="map-leader is-over" d="M261.4 43.9 288 13.2M261.4 96.6 288 373" />
+                    <path class="map-leader is-above" d="M201.4 43.9 6 -34M261.4 43.9 594 -34" />
                     <path class="map-route" pathLength="1" d="M196.8 544.8Q330 320 218.6 85.2" />
                     <!-- Direction arrows sit at each leg's midpoint: positions from legArrow() in tools/geo.mjs. -->
                     <path class="map-arrow" d="M-7 -7 1 0-7 7" transform="translate(268.8 317.5) rotate(-87.3)" />
-                    <g class="map-stop" data-stop="lima"><circle cx="196.8" cy="544.8" r="6.5" /><svg class="map-flag" x="210" y="536.8" width="24" height="16" viewBox="0 0 3 2"><rect width="1" height="2" fill="#D91023" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#D91023" /><rect class="flag-edge" width="3" height="2" /></svg><text x="241" y="551">Lima</text></g>
+                    <g class="map-stop" data-stop="lima"><circle cx="196.8" cy="544.8" r="6.5" /><svg class="map-flag" x="214" y="534.8" width="30" height="20" viewBox="0 0 3 2"><rect width="1" height="2" fill="#D91023" /><rect x="1" width="1" height="2" fill="#fff" /><rect x="2" width="1" height="2" fill="#D91023" /><rect class="flag-edge" width="3" height="2" /></svg><text x="251" y="553">Lima</text></g>
                   </svg>
                 </div>
                 <div class="journey-map is-inset">
@@ -169,10 +170,10 @@
               </div>
 
               <!-- Stops, newest first: copy an <li> to add a stop, and add its <g class="map-stop"> marker in the map above. -->
-              <ol class="journey-stops">
+              <ol class="journey-stops" aria-label="Path so far">
                 <li data-stop="dartmouth" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/logo-dartmouth.png" width="234" height="240" alt="" /></span><span class="stop-when mono">2025–Now</span><span class="stop-place">Dartmouth College</span><span class="stop-role">PhD candidate · SCRAP Lab</span></li>
                 <li data-stop="columbia" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-columbia.png" width="76" height="67" alt="" /></span><span class="stop-when mono">2023–2025</span><span class="stop-place">Columbia University</span><span class="stop-role">Lab manager · Freeman Lab</span></li>
-                <li data-stop="bc" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-bc.png" width="68" height="67" alt="" /></span><span class="stop-when mono">2019–2023</span><span class="stop-place">Boston College</span><span class="stop-role">B.S. in Neuroscience · Minor in Math</span></li>
+                <li data-stop="bc" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-bc.png" width="68" height="67" alt="" /></span><span class="stop-when mono">2019–2023</span><span class="stop-place">Boston College</span><span class="stop-role">B.S. in Neuroscience · Minor&nbsp;in&nbsp;Math</span></li>
                 <li data-stop="nj" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-nj.png" width="67" height="66" alt="" /></span><span class="stop-when mono"></span><span class="stop-place">New Jersey</span><span class="stop-role"></span></li>
                 <li data-stop="lima" tabindex="0"><span class="stop-mark"><img class="stop-logo" src="imgs/web/stop-peru.png" width="96" height="96" alt="" /></span><span class="stop-when mono"></span><span class="stop-place">Lima, Peru</span><span class="stop-role"></span></li>
               </ol>

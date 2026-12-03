@@ -2,11 +2,12 @@
 
 /**
  * Equirectangular projection of a lon/lat box onto a canvas `width` px wide,
- * horizontally scaled by cos(mid-latitude) so shapes are not stretched.
+ * horizontally scaled by cos(mid-latitude) so shapes are not stretched. Pass box.refLat to fix
+ * that latitude, so growing the box north or south does not rescale what is already placed on it.
  */
 export function makeProjection(box, width) {
   const { lonMin, lonMax, latMin, latMax } = box;
-  const midLat = ((latMin + latMax) / 2) * (Math.PI / 180);
+  const midLat = (box.refLat ?? (latMin + latMax) / 2) * (Math.PI / 180);
   const lonSpan = lonMax - lonMin;
   const latSpan = latMax - latMin;
   const height = (width * latSpan) / (lonSpan * Math.cos(midLat));

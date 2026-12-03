@@ -40,3 +40,13 @@ test("legArrow heading straight down is 90 degrees", () => assert.equal(legArrow
 
 test("legArrow at the top of an arch points along it", () =>
   assert.deepEqual(legArrow([0, 0], [50, 100], [100, 0]), { x: 50, y: 50, angle: 0 }));
+
+test("a fixed reference latitude keeps the scale when the box grows south", () => {
+  const north = { lonMin: -100, lonMax: -30, latMin: -25, latMax: 50 };
+  const a = makeProjection(north, 600);
+  const b = makeProjection({ ...north, latMin: -56, refLat: 12.5 }, 600);
+  const [ax, ay] = a.project(-77.04, -12.05);
+  const [bx, by] = b.project(-77.04, -12.05);
+  assert.ok(Math.abs(ax - bx) < 1e-9 && Math.abs(ay - by) < 1e-9, "Lima stays where it was");
+  assert.ok(b.height > a.height);
+});

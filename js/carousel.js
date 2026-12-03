@@ -146,8 +146,9 @@ export function mountCarousel(root, opts = {}) {
   root.addEventListener("focusout", (e) => {
     if (!root.contains(e.relatedTarget)) (paused.focus = false), schedule();
   });
-  const io = new IntersectionObserver(([entry]) => {
-    paused.offscreen = !entry.isIntersecting;
+  const io = new IntersectionObserver((entries) => {
+    // Several changes can arrive in one batch; the last one is the current state.
+    paused.offscreen = !entries.at(-1).isIntersecting;
     schedule();
   });
   io.observe(root);
