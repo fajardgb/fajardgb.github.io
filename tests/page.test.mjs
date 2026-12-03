@@ -215,3 +215,27 @@ test("path stops show year ranges, newest first", () => {
   const when = [...list.matchAll(/<span class="stop-when mono">([^<]+)<\/span>/g)].map((m) => m[1]);
   assert.deepEqual(when, ["2025–Now", "2023–2025", "2019–2023", "2006–2019", "2001–2006"]);
 });
+
+test("presentations: talks list first, then the poster carousel", () => {
+  const sec = live.match(/<h3 class="sub">Presentations<\/h3>([\s\S]*?)<\/section>/)[1];
+  assert.deepEqual([...sec.matchAll(/<h4 class="sub-2">([^<]+)<\/h4>/g)].map((m) => m[1]), ["Talks", "Posters"]);
+  assert.match(sec, />Talks<[\s\S]*<ol class="pubs">[\s\S]*<\/ol>[\s\S]*>Posters<[\s\S]*data-carousel[^>]*aria-label="Posters"/);
+});
+
+test("each talk has a year, title, authors and venue, newest first", () => {
+  const talks = [...live.matchAll(/<li class="pub talk">([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+  assert.ok(talks.length >= 2);
+  const years = talks.map((t) => Number(t.match(/class="pub-year mono">(\d{4})</)[1]));
+  assert.deepEqual(years, [...years].sort((a, b) => b - a));
+  for (const t of talks) {
+    assert.match(t, /class="pub-title"[^>]*>[^<]+</);
+    assert.match(t, /class="pub-authors">[\s\S]*<strong>Fajardo, G\.<\/strong>/);
+    assert.match(t, /class="pub-venue">[^<]+ · [^<]+ · [^<]+</);
+    assert.doesNotMatch(t, /href="(#|)"/, "no placeholder links");
+  }
+});
+
+test("only linked titles react to hover", () => {
+  assert.ok(rule("a.pub-title:hover"));
+  assert.equal(rule(".pub-title:hover"), "");
+});

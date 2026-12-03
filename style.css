@@ -589,6 +589,16 @@ a {
 .sub:first-of-type {
   margin-top: 0;
 }
+/* Label inside a .sub group (Talks, Posters) */
+.sub-2 {
+  margin: 40px 0 14px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+}
+.sub + .sub-2 {
+  margin-top: 0;
+}
 
 /* About */
 .prose {
@@ -897,7 +907,7 @@ html:not(.js) .map-arrow {
   text-decoration: none;
   transition: color 200ms var(--ease-out);
 }
-.pub-title:hover {
+a.pub-title:hover {
   color: var(--accent);
 }
 .pub-authors {
