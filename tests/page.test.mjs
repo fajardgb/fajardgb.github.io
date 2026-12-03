@@ -93,12 +93,13 @@ test("hero buttons: View CV, Scholar, GitHub, Get in touch", () => {
   assert.doesNotMatch(links[0][1], /<svg/);
 });
 
-test("hero info row: University, Lab, Advisor", () => {
+test("hero info row: University, Department, Lab, Advisor", () => {
   const block = live.match(/<dl class="hero-meta"[^>]*>([\s\S]*?)<\/dl>/)[1];
-  assert.deepEqual([...block.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]), ["University", "Lab", "Advisor"]);
-  const dds = [...block.matchAll(/<dd>([\s\S]*?)<\/dd>/g)].map((m) => text(m[1]));
-  assert.match(dds[0], /Dartmouth/);
-  assert.equal(dds[1], "SCRAP Lab");
+  assert.deepEqual([...block.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]), ["University", "Department", "Lab", "Advisor"]);
+  const dds = [...block.matchAll(/<dd>([\s\S]*?)<\/dd>/g)].map((m) => m[1]);
+  assert.match(text(dds[0]), /Dartmouth/);
+  assert.match(dds[1], /<a href="https:\/\/pbs\.dartmouth\.edu\/"[^>]*>Psychological and Brain Sciences<\/a>/);
+  assert.equal(text(dds[2]), "SCRAP Lab");
 });
 
 test("logos share the info row width", () => {

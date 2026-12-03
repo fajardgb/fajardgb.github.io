@@ -54,6 +54,7 @@
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --wrap: 1120px;
+  --section-pad: clamp(44px, 5.5vw, 72px);
   --gutter: clamp(20px, 5vw, 40px);
   --radius: 14px;
   --header-h: 64px;
@@ -392,7 +393,7 @@ a {
 /* ---------------------------------------------------------------- hero */
 
 .hero {
-  padding: clamp(56px, 10vw, 120px) 0 clamp(40px, 5vw, 72px);
+  padding: clamp(56px, 10vw, 120px) 0 var(--section-pad);
 }
 .hero-grid {
   display: grid;
@@ -426,9 +427,10 @@ a {
   max-width: 100%;
   margin-top: 40px;
 }
+/* One row of four when it fits; otherwise two by two, never three and a straggler. */
 .hero-meta {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
   gap: 12px 36px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
@@ -443,6 +445,11 @@ a {
 }
 .hero-meta dd {
   color: var(--ink);
+}
+@media (max-width: 1080px) and (min-width: 761px), (max-width: 640px) {
+  .hero-meta {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+  }
 }
 .hero-logos {
   display: flex;
@@ -535,8 +542,9 @@ a {
 
 /* ------------------------------------------------------------- sections */
 
+/* One spacing step between sections: the space between two sections' content is twice this. */
 .section {
-  padding: clamp(64px, 9vw, 112px) 0;
+  padding: var(--section-pad) 0;
   border-top: 1px solid var(--line);
 }
 .section h2 {
@@ -600,7 +608,7 @@ a {
   height: clamp(190px, 20vw, 240px);
 }
 #about {
-  padding-bottom: clamp(40px, 5vw, 64px);
+  padding-bottom: clamp(12px, 2vw, 24px); /* the swarm's canvas already has room around the heads */
 }
 .prose {
   max-width: 68ch;
