@@ -654,7 +654,7 @@ a {
   position: absolute;
   inset: 0;
   background: var(--ink-3);
-  opacity: 0.4;
+  opacity: 0.3;
   -webkit-mask: center / 100% 100% no-repeat;
   mask: center / 100% 100% no-repeat;
 }
@@ -673,6 +673,15 @@ a {
   height: 100%;
   overflow: visible;
 }
+/* The americas map fades out at the bottom rather than stopping at a hard edge. */
+.journey-map.is-main::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 40px;
+  background: linear-gradient(transparent, var(--bg));
+  pointer-events: none;
+}
 .is-main .map-dots,
 .is-main .map-overlay {
   inset: 0 0 auto;
@@ -686,6 +695,7 @@ a {
 .map-leader {
   fill: none;
   stroke: var(--ink-3);
+  stroke-opacity: 0.6;
   stroke-width: 1;
   stroke-dasharray: 3 3;
   vector-effect: non-scaling-stroke;
@@ -718,22 +728,36 @@ html:not(.js) .map-route {
 html:not(.js) .map-arrow {
   opacity: 1;
 }
-.map-flag .flag-edge {
-  fill: none;
-  stroke: var(--ink);
-  stroke-opacity: 0.3;
+/* Each stop is its logo on a small white tile, the same as in the list. --mk sizes it per layout. */
+.map-stop {
+  cursor: pointer;
+}
+.map-stop .mk {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(var(--mk, 1));
+  transition: transform 250ms var(--ease-out);
+}
+.is-inset .map-stop {
+  --mk: 1.15;
+}
+.map-stop .mk rect {
+  fill: #fff;
+  stroke: var(--ink-3);
+  stroke-opacity: 0.45;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
-.map-stop circle {
-  fill: var(--accent);
-  stroke: var(--bg);
-  stroke-width: 2.5;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 250ms var(--ease-out);
+.map-stop.is-active .mk {
+  transform: scale(calc(var(--mk, 1) * 1.25));
+}
+.map-stop.is-active .mk rect {
+  stroke: var(--accent);
+  stroke-opacity: 1;
+  stroke-width: 2;
 }
 .map-stop text {
+  dominant-baseline: central;
   font: 500 21px var(--sans);
   fill: var(--ink);
   paint-order: stroke;
@@ -744,9 +768,6 @@ html:not(.js) .map-arrow {
 }
 .is-main .map-stop text {
   font-size: 19px;
-}
-.map-stop.is-active circle {
-  transform: scale(1.6);
 }
 .map-stop.is-active text {
   font-weight: 650;
@@ -816,9 +837,18 @@ html:not(.js) .map-arrow {
     width: min(100%, 460px);
   }
 }
+/* Phones: the map is small, so the names get bigger in map units (about 12px or more on screen). */
 @media (max-width: 600px) {
-  .map-stop text {
-    display: none;
+  .is-inset .map-stop text {
+    font-size: 26px;
+  }
+  .is-main .map-stop text {
+    font-size: 23px;
+  }
+  /* No room to the right of Dartmouth at this size: its name goes on the left. */
+  .is-inset .map-stop[data-stop="dartmouth"] text {
+    text-anchor: end;
+    transform: translateX(-40px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -865,7 +895,7 @@ html:not(.js) .map-arrow {
     flex-direction: column;
     gap: 16px;
     aspect-ratio: auto;
-    min-height: 610px; /* keeps Lima in view if the bio gets short */
+    min-height: 650px; /* keeps Lima in view, above the fade, if the bio gets short */
   }
   .journey-map.is-main,
   .journey-map.is-inset {
@@ -894,8 +924,11 @@ html:not(.js) .map-arrow {
   .is-main .map-stop text {
     font-size: 27px;
   }
-  .is-main .map-stop circle {
-    r: 11px;
+  .is-main .map-stop {
+    --mk: 1.25;
+  }
+  .is-main .map-stop text {
+    transform: translateX(6px); /* clear the larger tile */
   }
   .is-main .map-route,
   .is-main .map-arrow {

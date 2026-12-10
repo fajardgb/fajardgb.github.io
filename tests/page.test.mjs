@@ -160,14 +160,17 @@ test("one direction arrow per route leg", () => {
   assert.equal((mapSvg("is-inset").match(arrow) || []).length, 3);
 });
 
-test("country flags on the Lima and New Jersey dots", () => {
-  for (const stop of ["lima", "nj"]) {
-    const g = live.match(new RegExp(`<g class="map-stop" data-stop="${stop}">([\\s\\S]*?)<\\/g>\\s*(?:<g|<\\/svg>)`))[1];
-    assert.match(g, /class="map-flag"/, stop);
+test("every map stop is a logo marker using the same image as its list row", () => {
+  const list = live.match(/<ol class="journey-stops"[^>]*>([\s\S]*?)<\/ol>/)[1];
+  const stops = [...live.matchAll(/<g class="map-stop" data-stop="(\w+)" transform="translate\([\d.-]+ [\d.-]+\)">([\s\S]*?)<\/g>\s*<text/g)];
+  assert.equal(stops.length, 5);
+  for (const [, key, mk] of stops) {
+    const img = list.match(new RegExp(`<li data-stop="${key}"[\\s\\S]*?src="([^"]+)"`))[1];
+    assert.match(mk, new RegExp(`<g class="mk">[\\s\\S]*<image href="${img.replace(/[.]/g, "\\.")}"`), key);
   }
+  assert.doesNotMatch(live, /class="map-flag"/);
 });
 
-// 0.65fr makes the map ~0.75x as wide; the 400px floor keeps its labels >= ~12px on mid-size screens.
 test("map is about 0.75x as wide, with a floor", () => assert.match(rule(".journey-grid"), /grid-template-columns:\s*minmax\(400px,\s*0\.65fr\)\s+minmax\(0,\s*1fr\)/));
 
 // ---- Round 4 ----
@@ -189,10 +192,10 @@ test("each direction arrow sits on its route leg", () => {
   }
 });
 
-test("New Jersey -> Boston College leg stays clear of the Columbia dot", () => {
+test("New Jersey -> Boston College leg stays clear of the Columbia marker", () => {
   const svg = mapSvg("is-inset");
   const [nj2bc] = legsOf(svg.match(/class="map-route"[^>]* d="([^"]+)"/)[1]);
-  const col = nums(svg.match(/data-stop="columbia"><circle cx="([\d.]+)" cy="([\d.]+)"/).slice(1).join(" "));
+  const col = nums(svg.match(/data-stop="columbia" transform="translate\(([\d.]+) ([\d.]+)\)"/).slice(1).join(" "));
   let min = Infinity;
   for (let i = 0; i <= 200; i++) {
     const t = i / 200, u = 1 - t, [p0, c, p1] = nj2bc;
