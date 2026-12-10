@@ -281,3 +281,6 @@ test("resources: heading, then the two link groups side by side, no subtitle", (
   assert.match(sec, /<h2[^>]*>Resources<\/h2>\s*<div class="link-groups">/);
   assert.match(rule(".link-groups"), /grid-template-columns:\s*repeat\(2,/);
 });
+
+test("the NSF GRFP mention links to the program", () =>
+  assert.match(live, /<a href="https:\/\/www\.nsf\.gov\/funding\/initiatives\/grfp"[^>]*>NSF Graduate Research Fellowship Program \(GRFP\)<\/a>/));
